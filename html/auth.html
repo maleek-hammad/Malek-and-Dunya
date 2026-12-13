@@ -1,0 +1,262 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>عوض ف الفاينل</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../Css/style.css" />
+  </head>
+
+  <body>
+    <div class="auth-container" id="authContainer">
+
+      <!-- Wave Background -->
+      <div class="wave-bg">
+        <svg
+          class="waves"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 24 150 28"
+          preserveAspectRatio="none"
+        >
+          <defs>
+            <path
+              id="gentle-wave"
+              d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"
+            />
+          </defs>
+
+          <g class="parallax">
+            <use
+              href="#gentle-wave"
+              x="48"
+              y="0"
+              fill="rgba(30, 58, 138, 0.08)"
+            />
+            <use
+              href="#gentle-wave"
+              x="48"
+              y="3"
+              fill="rgba(6, 182, 212, 0.12)"
+            />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Login Form -->
+      <div class="form-section sign-in-form">
+        <form action="#" class="auth-form">
+
+          <h2>Welcome Back!</h2>
+          <p>Log in to continue your journey</p>
+
+          <div class="input-group">
+            <div class="input-field">
+              <i class="far fa-envelope"></i>
+              <input
+              id="login-email"
+                type="email"
+                placeholder="Email Address"
+                required
+              />
+            </div>
+            <span id="emailError" class="error-message"></span>
+          </div>
+
+          <div class="input-group">
+            <div class="input-field">
+              <i class="fas fa-lock"></i>
+              <input
+              id="login-password"
+                type="password"
+                placeholder="Password"
+                required
+              />
+            </div>
+            <span id="passwordError" class="error-message"></span>
+          </div>
+
+          <button type="button" id="btn-primary-login" class="btn-primary">
+            Log In <i class="fas fa-arrow-right"></i>
+          </button>
+
+          <div class="social-login-icons">
+            <button type="button" class="social-icon-btn google">
+              <i class="fab fa-google"></i>
+            </button>
+
+            <button type="button" class="social-icon-btn facebook">
+              <i class="fab fa-facebook-f"></i>
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Signup Form -->
+      <div class="form-section sign-up-form">
+        <form action="#" class="auth-form">
+
+          <div class="header-row">
+            <h2>Sign Up</h2>
+          </div>
+
+          <p>Fill in your details to get started</p>
+
+          <h4>
+            <i class="fas fa-user"></i>
+            Personal Information
+          </h4>
+
+          <div class="grid-2">
+
+            <!-- First Name -->
+            <div class="input-group">
+              <div class="input-field">
+                <i class="far fa-user"></i>
+                <input
+                  type="text"
+                  id="firstName"
+                  placeholder="First Name"
+                />
+              </div>
+              <span id="firstNameError" class="error-message"></span>
+            </div>
+
+            <!-- Last Name -->
+            <div class="input-group">
+              <div class="input-field">
+                <i class="far fa-user"></i>
+                <input
+                  type="text"
+                  id="lastName"
+                  placeholder="Last Name"
+                />
+              </div>
+              <span id="lastNameError" class="error-message"></span>
+            </div>
+
+            <!-- Email -->
+            <div class="input-group email">
+              <div class="input-field">
+                <i class="far fa-envelope"></i>
+                <input
+                  type="email"
+                  id="signupEmail"
+                  placeholder="Email"
+                />
+              </div>
+              <span id="signupEmailError" class="error-message"></span>
+            </div>
+
+            <!-- Password -->
+            <div class="input-group">
+              <div class="input-field">
+                <i class="fas fa-lock"></i>
+                <input
+                  type="password"
+                  id="signupPassword"
+                  placeholder="Password"
+                />
+              </div>
+              <span id="signupPasswordError" class="error-message"></span>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="input-group">
+              <div class="input-field">
+                <i class="fas fa-lock"></i>
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  placeholder="Confirm Password"
+                />
+              </div>
+              <span id="confirmPasswordError" class="error-message"></span>
+            </div>
+
+          </div>
+
+          <!-- Terms -->
+          <div class="terms-group">
+            <label class="terms">
+              <input type="checkbox" id="terms" />
+              I agree to <a href="#">Terms & Conditions</a>
+            </label>
+
+            <span id="termsError" class="error-message"></span>
+          </div>
+
+          <button type="button" id="btn-primary" class="btn-primary">
+            Sign In
+          </button>
+
+          <!-- Social Login -->
+          <div class="social-login-icons">
+            <button id="google-signup" type="button" class="social-icon-btn google">
+              <i  class="fab fa-google"></i>
+            </button>
+
+            <button type="button" class="social-icon-btn facebook">
+              <i class="fab fa-facebook-f"></i>
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Welcome Section -->
+      <div class="welcome-section" id="welcomeSection">
+
+        <!-- Login Welcome -->
+        <div class="welcome-content login-content">
+          <h1>
+            Your Success <br />
+            <span class="highlight">Starts Here</span>
+          </h1>
+
+          <p>Take exams, track your progress, and achieve more.</p>
+
+          <button type="button" class="btn-toggle" id="goSignup">
+            Sign Up
+          </button>
+        </div>
+
+        <!-- Signup Welcome -->
+        <div class="welcome-content signup-content">
+          <h1>
+            Create Your <br />
+            <span class="highlight">Account</span>
+          </h1>
+
+          <p>Start your learning journey with Examora today.</p>
+
+          <button type="button" class="btn-toggle" id="goLogin">
+            Log In
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../ts/validation/auth.validation.js" type="module"></script>
+    <script src="../ts/auth/animation/auth.animation.js" type="module"></script>
+    <script src="../ts/auth/logic/signup.js" type="module"></script>
+    <script src="../ts/auth/logic/login.js" type="module"></script>
+    <script src="../ts/auth/logic/social/google.js" type="module"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    </body>
+</html>

@@ -1,0 +1,751 @@
+
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #3b82f6;
+  --secondary: #06b6d4;
+
+  --bg-body: #f0f9ff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --input-bg: rgba(255, 255, 255, 0.7);
+
+  --shadow: 0 25px 50px -12px rgba(30, 58, 138, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Outfit", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-color: rgba(250, 235, 215, 0.473);
+  overflow: hidden;
+}
+
+/* =========================
+   AUTH CONTAINER
+========================= */
+
+.auth-container {
+  width: min(1200px, 95%);
+  height: calc(100vh - 60px);
+  min-height: 650px;
+  margin: 20px auto;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+
+  background: var(--glass-bg);
+  border-radius: 50px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(25px);
+  border: 1px solid var(--glass-border);
+
+  overflow: hidden;
+}
+
+/* =========================
+   WAVE BACKGROUND
+========================= */
+
+.wave-bg {
+  grid-area: 1 / 1 / 2 / 3;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.waves {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.parallax > use {
+  animation: move-forever 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+}
+
+.parallax > use:nth-child(1) {
+  animation-delay: -2s;
+  animation-duration: 7s;
+}
+
+.parallax > use:nth-child(2) {
+  animation-delay: -3s;
+  animation-duration: 10s;
+}
+
+@keyframes move-forever {
+  0% {
+    transform: translate3d(-90px, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(85px, 0, 0);
+  }
+}
+
+/* =========================
+   FORM SECTIONS
+========================= */
+
+.form-section {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 35px 45px;
+
+  grid-row: 1;
+
+  overflow-y: auto;
+
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+
+  z-index: 1;
+}
+
+/* Login - Right Column */
+
+.sign-in-form {
+  grid-column: 2;
+
+  opacity: 1;
+  transform: translateX(0);
+
+  pointer-events: auto;
+}
+
+/* Signup - Left Column */
+
+.sign-up-form {
+  grid-column: 1;
+
+  opacity: 0;
+  transform: translateX(-40px);
+
+  pointer-events: none;
+}
+
+/* =========================
+   WELCOME SECTION
+========================= */
+
+.welcome-section {
+  grid-column: 1;
+  grid-row: 1;
+
+  width: 100%;
+  height: 100%;
+
+  display: grid;
+  place-items: center;
+
+  padding: 45px;
+
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--secondary) 100%
+  );
+
+  color: white;
+
+  border-radius: 50px 100px 100px 50px;
+
+  overflow: hidden;
+
+  transform: translateX(0);
+
+  transition:
+    transform 1.2s cubic-bezier(0.86, 0, 0.07, 1),
+    border-radius 1.2s ease;
+
+  z-index: 3;
+}
+
+/* Welcome Content */
+
+.welcome-content {
+  grid-area: 1 / 1;
+
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 30px;
+
+  text-align: center;
+
+  transition: opacity 0.4s ease;
+}
+
+.login-content {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.signup-content {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Welcome Typography */
+
+.welcome-content h1 {
+  font-size: 42px;
+  font-weight: 800;
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+
+.highlight {
+  color: #a5f3fc;
+}
+
+.welcome-content p {
+  font-size: 16px;
+  line-height: 1.6;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+/* =========================
+   TOGGLE BUTTON
+========================= */
+
+.btn-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+  border: 2px solid white;
+
+  color: white;
+
+  padding: 12px 35px;
+  border-radius: 50px;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-toggle:hover {
+  background: white;
+  color: var(--primary);
+}
+
+/* =========================
+   SIGNUP MODE
+========================= */
+
+/* Welcome moves to Right */
+
+.auth-container.signup-mode .welcome-section {
+  transform: translateX(100%);
+  border-radius: 100px 50px 50px 100px;
+}
+
+/* Login disappears */
+
+.auth-container.signup-mode .sign-in-form {
+  opacity: 0;
+  transform: translateX(40px);
+  pointer-events: none;
+}
+
+/* Signup appears */
+
+.auth-container.signup-mode .sign-up-form {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+/* Welcome Content Changes */
+
+.auth-container.signup-mode .login-content {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.auth-container.signup-mode .signup-content {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* =========================
+   AUTH FORMS
+========================= */
+
+.auth-form {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+.auth-form h2 {
+  color: var(--text-main);
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.auth-form p {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* =========================
+   ROLE SWITCH
+========================= */
+
+.role-switch {
+  display: flex;
+  gap: 5px;
+
+  background: var(--input-bg);
+  padding: 5px;
+
+  border-radius: 50px;
+}
+
+.role-switch button {
+  border: none;
+  background: transparent;
+
+  padding: 8px 15px;
+  border-radius: 50px;
+
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+
+  color: var(--text-muted);
+}
+
+.role-switch button.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* =========================
+   INPUT GROUPS
+========================= */
+
+.input-group {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  gap: 5px;
+}
+
+/* Actual Input Field */
+
+.input-field {
+  width: 100%;
+  min-width: 0;
+  min-height: 58px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+  padding: 16px 24px;
+
+  background: var(--input-bg);
+
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+
+  transition: all 0.4s ease;
+  backdrop-filter: blur(10px);
+}
+
+/* Focus Effect */
+
+.input-field:focus-within {
+  border-color: var(--secondary);
+
+  box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.2);
+
+  transform: translateY(-3px);
+
+  background: var(--glass-border);
+}
+
+/* Icons */
+
+.input-field i {
+  color: var(--primary);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+/* Inputs */
+
+.input-field input,
+.input-field select {
+  border: none;
+  background: transparent;
+  outline: none;
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--text-main);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* =========================
+   ERROR MESSAGES
+========================= */
+
+.error-message {
+  display: block;
+
+  width: 100%;
+  min-height: 0;
+
+  padding: 0 15px;
+  margin: 0;
+
+  color: #dc2626;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* Keep empty errors from taking space */
+
+.error-message:empty {
+  display: none;
+}
+
+/* =========================
+   SIGNUP GRID
+========================= */
+
+.grid-2 {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 15px;
+}
+
+/* Email takes full width */
+
+.email {
+  grid-column: 1 / -1;
+}
+
+.auth-form h4 {
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 600;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 10px;
+}
+
+/* =========================
+   TERMS
+========================= */
+
+.terms-group {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.terms {
+  font-size: 13px;
+  color: var(--text-muted);
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.terms input {
+  cursor: pointer;
+}
+
+.terms a {
+  color: var(--secondary);
+  text-decoration: none;
+}
+
+/* =========================
+   PRIMARY BUTTON
+========================= */
+
+.btn-primary {
+  width: 100%;
+
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--primary-light)
+  );
+
+  color: white;
+
+  border: none;
+  padding: 18px 30px;
+
+  border-radius: 50px;
+
+  cursor: pointer;
+
+  font-weight: 600;
+  font-size: 16px;
+
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px) scale(1.02);
+
+  box-shadow: 0 15px 35px -5px rgba(30, 58, 138, 0.6);
+}
+
+/* =========================
+   SOCIAL LOGIN
+========================= */
+
+.social-login-icons {
+  display: flex;
+  justify-content: center;
+
+  gap: 15px;
+  margin-top: 5px;
+}
+
+.social-icon-btn {
+  width: 50px;
+  height: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+
+  background: var(--input-bg);
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  font-size: 20px;
+  color: var(--text-main);
+}
+
+.social-icon-btn:hover {
+  transform: translateY(-4px) scale(1.1);
+}
+
+.social-icon-btn.google:hover {
+  color: #db4437;
+  border-color: #db4437;
+}
+
+.social-icon-btn.facebook:hover {
+  color: #1877f2;
+  border-color: #1877f2;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+  .auth-container {
+    width: 95%;
+    height: auto;
+    min-height: 750px;
+
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+
+    border-radius: 30px;
+    overflow: hidden;
+  }
+
+  .wave-bg {
+    display: none;
+  }
+
+  .welcome-section {
+    grid-column: 1;
+    grid-row: 1;
+
+    width: 100%;
+    height: auto;
+    min-height: 220px;
+
+    padding: 30px;
+
+    border-radius: 30px 30px 0 0;
+
+    transform: none !important;
+  }
+
+  .auth-container.signup-mode .welcome-section {
+    border-radius: 30px 30px 0 0;
+  }
+
+  .form-section {
+    grid-column: 1;
+    grid-row: 2;
+
+    width: 100%;
+    height: auto;
+
+    padding: 35px 30px;
+
+    transform: none;
+    overflow: visible;
+  }
+
+  /* Hide inactive form */
+
+  .auth-container:not(.signup-mode) .sign-up-form {
+    display: none;
+  }
+
+  .auth-container.signup-mode .sign-in-form {
+    display: none;
+  }
+
+  .auth-container.signup-mode .sign-up-form {
+    display: flex;
+  }
+
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .welcome-content h1 {
+    font-size: 34px;
+  }
+}
+
+/* =========================
+   SMALL SCREENS
+========================= */
+
+@media (max-width: 500px) {
+
+  .auth-container {
+    width: 95%;
+    min-height: auto;
+
+    border-radius: 25px;
+  }
+
+  .welcome-section {
+    min-height: 190px;
+    padding: 20px;
+  }
+
+  .welcome-content {
+    padding: 15px;
+  }
+
+  .welcome-content h1 {
+    font-size: 29px;
+  }
+
+  .welcome-content p {
+    font-size: 14px;
+  }
+
+  .form-section {
+    padding: 30px 20px;
+  }
+
+  .grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth-form h2 {
+    font-size: 28px;
+  }
+
+  .input-field {
+    padding: 14px 18px;
+  }
+}
+
+/* =========================
+   SHORT HEIGHT SCREENS
+========================= */
+
+@media (max-height: 800px) and (min-width: 901px) {
+
+  .auth-container {
+    height: 95vh;
+    min-height: 650px;
+  }
+
+  .form-section {
+    padding-top: 25px;
+    padding-bottom: 25px;
+  }
+}
+@media (max-width: 900px) {
+    body {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .auth-container {
+        overflow: visible;
+    }
+}
