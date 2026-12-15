@@ -22,10 +22,8 @@ function getLoginInputs():Login{
 function checkUserExist(user:Login):boolean {
     if (!(user.email == arrOfUsers[0]?.email && user.password == arrOfUsers[0]?.password) ) {
             return false;
-    }else{
-        alert('login success')
-    return true
     }
+    return true;
 
 }
 
@@ -40,8 +38,9 @@ submitBtn.addEventListener('click',(e)=>{
     let user = getLoginInputs();
     if (checkUserExist(user)) {
         alert('login sucess')
+        localStorage.setItem("currentuser", JSON.stringify(arrOfUsers[0]));
+        window.location.href="/html/welcome.html"
     }
-    alert('login failed')
-    console.log(5);
-    
+    else{
+    alert('login failed')}    
 })

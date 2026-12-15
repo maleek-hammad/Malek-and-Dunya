@@ -12,10 +12,7 @@ function checkUserExist(user) {
     if (!(user.email == arrOfUsers[0]?.email && user.password == arrOfUsers[0]?.password)) {
         return false;
     }
-    else {
-        alert('login success');
-        return true;
-    }
+    return true;
 }
 // function logicOFLogin() {
 //     let user = getLoginInputs()
@@ -26,7 +23,10 @@ submitBtn.addEventListener('click', (e) => {
     let user = getLoginInputs();
     if (checkUserExist(user)) {
         alert('login sucess');
+        localStorage.setItem("currentuser", JSON.stringify(arrOfUsers[0]));
+        window.location.href = "/html/welcome.html";
     }
-    alert('login failed');
-    console.log(5);
+    else {
+        alert('login failed');
+    }
 });

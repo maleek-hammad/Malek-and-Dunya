@@ -18,23 +18,15 @@
 let firstNameInput = document.getElementById("firstName") as HTMLInputElement;
 let lastNameInput = document.getElementById("lastName") as HTMLInputElement;
 let emailInput = document.getElementById("signupEmail") as HTMLInputElement;
-let passwordInput = document.getElementById(
-  "signupPassword",
-) as HTMLInputElement;
-let cpasswordInput = document.getElementById(
-  "confirmPassword",
-) as HTMLInputElement;
+let passwordInput = document.getElementById( "signupPassword") as HTMLInputElement;
+let cpasswordInput = document.getElementById("confirmPassword") as HTMLInputElement;
 
 // console.log("validation");
 
 let firstNameError = document.getElementById("firstNameError") as HTMLElement;
 let lastNameError = document.getElementById("lastNameError") as HTMLElement;
-let signupemailError = document.getElementById(
-  "signupEmailError",
-) as HTMLElement;
-let passwordError = document.getElementById(
-  "signupPasswordError",
-) as HTMLElement;
+let signupemailError = document.getElementById("signupEmailError") as HTMLElement;
+let passwordError = document.getElementById("signupPasswordError") as HTMLElement;
 let fiError = document.getElementById("confirmPasswordError") as HTMLElement;
 
 function validateFirstName(value: string): string {

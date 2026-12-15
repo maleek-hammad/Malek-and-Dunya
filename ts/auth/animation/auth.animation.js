@@ -1,4 +1,3 @@
-"use strict";
 const authContainer = document.getElementById("authContainer");
 const goSignup = document.getElementById("goSignup");
 const goLogin = document.getElementById("goLogin");
@@ -8,3 +7,4 @@ goSignup.addEventListener("click", () => {
 goLogin.addEventListener("click", () => {
     authContainer.classList.remove("signup-mode");
 });
+export {};

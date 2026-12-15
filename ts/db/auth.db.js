@@ -1,7 +1,7 @@
 export const arrOfUsers = [
     {
-        fullName: "Donia Mahmoud",
-        email: "donia@gmail.com",
-        password: "Donia1234",
+        fullName: "Yasser Saleem",
+        email: "yasserspiderman@gmail.com",
+        password: "Donia&malek1234",
     },
 ];

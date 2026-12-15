@@ -35,10 +35,9 @@ submitBtn.addEventListener('click', (e) => {
     let checker = validateSignup(user);
     if (checker) {
         pushOnArrayOfUsers(user);
-        console.log(arrOfUsers);
-        alert('loloololololy');
+        localStorage.setItem("user", JSON.stringify(user));
     }
     else {
-        alert('mohamed');
+        alert('مش محمد ');
     }
 });

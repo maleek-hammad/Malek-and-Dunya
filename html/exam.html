@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>الامتحان</title>
+  <link rel="stylesheet" href="/Css/pages/exam.css" />
+</head>
+<body>
+
+<div class="exam-timer" id="examTimer">
+  <div class="exam-details">
+     <div class="exam-logo">
+            <h2>EXAM<span>LY</span></h2>
+        </div>
+
+        <div class="student-info">
+            <span>Student Name</span>
+            <h3>Donia Mahmoud</h3>
+        </div>
+
+        <div class="subject-info">
+            <span>Subject</span>
+            <h3>Web Development</h3>
+        </div>
+
+        <div class="exam-info">
+            <span>Exam</span>
+            <h3>Final Exam</h3>
+        </div>
+
+  </div>
+  <div class="timer-info">
+    <span class="timer-time" id="timeText">1:00:00</span>
+  </div>
+  <div class="scene">
+    <div class="track">
+      <div class="fill" id="fill"></div>
+
+      <div class="reaper" id="reaper">
+        <svg class="reaper-svg" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+          <g class="scythe">
+            <line x1="58" y1="4" x2="50" y2="98"
+                  stroke="#ff3b4e" stroke-width="3" stroke-linecap="round"/>
+            <path d="M58 4 C38 -2 20 10 12 30 C28 18 44 16 58 22 Z" fill="#ff3b4e"/>
+          </g>
+          <path class="cloak"
+                d="M30 34 C26 18 48 18 44 34 C50 42 54 58 58 76 L64 98 L8 98 L14 76 C18 58 24 42 30 34 Z"
+                fill="#ff3b4e"/>
+          <ellipse cx="37" cy="31" rx="5.5" ry="6.5" fill="#15181e"/>
+          <circle cx="35" cy="30" r="1.2" fill="#fff"/>
+          <circle cx="39.5" cy="30" r="1.2" fill="#fff"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="student">
+      <svg class="student-svg" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 30 V62 H30 M14 62 V78 M30 62 V78"
+              stroke="#fff" stroke-width="3" fill="none"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20 58 H50 V76" stroke="#fff" stroke-width="7" fill="none"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M15 30 Q24 24 30 30 L31 60 L15 60 Z" fill="#fff"/>
+        <g class="head">
+          <circle cx="24" cy="17" r="8" fill="#fff"/>
+          <path class="sweat" d="M33 10 q-3 5 0 6 q3 -1 0 -6 Z" fill="#4fc3f7"/>
+        </g>
+        <path class="arm" d="M24 36 L42 48 L60 43"
+              stroke="#fff" stroke-width="5" fill="none"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="50" y="46" width="48" height="4" rx="1" fill="#fff"/>
+        <rect x="56" y="50" width="3" height="28" fill="#fff"/>
+        <rect x="92" y="50" width="3" height="28" fill="#fff"/>
+        <rect x="62" y="42" width="22" height="4" rx="1" fill="#fff"/>
+        <path d="M80 42 L85 20 L88 20 L84 42 Z" fill="#fff"/>
+      </svg>
+    </div>
+
+  </div>
+</div>
+
+
+
+<main class="exam-layout" id="examLayout">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="left-side" id="leftSide">
+
+    <section class="card questions" id="questions">
+      <h3 class="card-title"><span class="flag-icon">⚑</span> Question Navigator</h3>
+
+      <div class="question-nums" id="questionNums">
+        <button class="question-num active" type="button">1</button>
+        <button class="question-num" type="button">2</button>
+        <button class="question-num" type="button">3</button>
+        <button class="question-num" type="button">4</button>
+        <button class="question-num" type="button">5</button>
+        <button class="question-num" type="button">6</button>
+        <button class="question-num" type="button">7</button>
+        <button class="question-num" type="button">8</button>
+        <button class="question-num" type="button">9</button>
+        <button class="question-num" type="button">10</button>
+
+      </div>
+
+      <div class="question-info">
+        <span class="legend answered">Answered</span>
+        <span class="legend not-answered">Not Answered</span>
+        <span class="legend marked">Marked</span>
+      </div>
+    </section>
+
+    <section class="hints" id="hints">
+      <div class="sticky-pin">📌</div>
+      <h3><span class="bulb">💡</span> Hints &amp; Notes</h3>
+      <p>Remember:</p>
+      <ul>
+        <li>CSS Flexbox</li>
+        <li>JavaScript DOM</li>
+        <li>HTML5 Tags</li>
+      </ul>
+      <span class="smile">☺</span>
+    </section>
+
+  </aside>
+
+  <!-- MAIN QUESTION AREA -->
+  <section class="question-area" id="questionArea">
+    <div class="question-box" id="questionBox">
+
+      <div class="question-head">
+        <span class="question-count">
+          Question <b id="currentNum">4</b> of <span id="totalNum">20</span>
+        </span>
+        <div class="progress">
+          <div class="progress-fill" id="progressFill" style="width:20%"></div>
+        </div>
+        <span class="progress-percent" id="progressPercent">20%</span>
+      </div>
+
+      <div class="question-content">
+        <h2 id="questionText">
+          Which of the following is used to create responsive web design?
+        </h2>
+
+        <div class="answers" id="answers">
+          <label class="answer">
+            <input type="radio" name="answer" value="A" checked>
+            <span class="answer-letter">A</span>
+            <span class="answer-text">CSS Media Queries</span>
+            <span class="answer-check">✓</span>
+          </label>
+
+          <label class="answer">
+            <input type="radio" name="answer" value="B">
+            <span class="answer-letter">B</span>
+            <span class="answer-text">JavaScript Functions</span>
+            <span class="answer-check">✓</span>
+          </label>
+
+          <label class="answer">
+            <input type="radio" name="answer" value="C">
+            <span class="answer-letter">C</span>
+            <span class="answer-text">HTML Tables</span>
+            <span class="answer-check">✓</span>
+          </label>
+
+          <label class="answer">
+            <input type="radio" name="answer" value="D">
+            <span class="answer-letter">D</span>
+            <span class="answer-text">PHP Variables</span>
+            <span class="answer-check">✓</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="question-actions">
+        <button class="btn btn-outline" id="prevQuestion" type="button">← Previous</button>
+        <button class="btn btn-mark" id="markBtn" type="button">⚑ Mark for Review</button>
+        <button class="btn btn-primary" id="nextQuestion" type="button">Next →</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RIGHT SIDEBAR -->
+  <aside class="right-side" id="rightSide">
+
+    <section class="card calculator" id="calculator">
+      <button class="card-toggle" id="calcBtn" type="button">
+        <span class="calc-icon">▦</span> Calculator <span class="chev">⌃</span>
+      </button>
+
+      <div class="calc-box" id="calcBox">
+        <div class="calc-display" id="calcDisplay">0</div>
+        <div class="calc-keys">
+          <button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button" class="op">÷</button>
+          <button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button" class="op">×</button>
+          <button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button" class="op">−</button>
+          <button type="button">0</button><button type="button">.</button><button type="button" class="eq">=</button><button type="button" class="op">+</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card camera-box" id="cameraBox">
+      <h3 class="card-title"><span class="dot-green"></span> camera <span class="chev">⌃</span></h3>
+     
+      </div>
+    </section>
+
+  </aside>
+
+</main>
+
+<!-- BOTTOM BAR -->
+<footer class="bottom-bar" id="bottomBar">
+  <button class="btn btn-submit" id="submitBtn" type="button">➤ Submit Exam</button>
+</footer>
+
+<script type="module" src="/ts/pages/exam.js" defer></script>
+</body>
+</html>

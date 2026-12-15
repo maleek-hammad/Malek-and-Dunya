@@ -28,9 +28,6 @@ body {
   overflow: hidden;
 }
 
-/* =========================
-   AUTH CONTAINER
-========================= */
 
 .auth-container {
   width: min(1200px, 95%);

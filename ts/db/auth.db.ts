@@ -5,12 +5,11 @@ password: string;
 confirmPassword?: string;
 
 }
-
-export const arrOfUsers:SignUp[] = [
-{
-    
-    fullName: "Donia Mahmoud",
-    email: "donia@gmail.com",
-    password: "Donia1234",
-},
+export const arrOfUsers = [
+    {
+        fullName: "Yasser Saleem",
+        email: "yasserspiderman@gmail.com",
+        password: "Donia&malek1234",
+    },
 ];
+
