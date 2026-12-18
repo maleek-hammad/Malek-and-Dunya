@@ -1,0 +1,19 @@
+Folder PATH listing
+Volume serial number is 2044-E3A1
+D:.
+¦   structure.txt
+¦   tsconfig.json
+¦   txt
+¦   
++---Css
+¦       style.css
+¦       
++---html
+¦       auth.html
+¦       
++---ts
+    +---auth
+    +---validation
+            auth.validation.js
+            auth.validation.ts
+            

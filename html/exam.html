@@ -1,0 +1,299 @@
+<!-- <!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#102b45" />
+  <title>EXAMLY | Examination</title>
+  <link rel="stylesheet" href="/Css/pages/exam.css" />
+</head>
+<body>
+  <header class="exam-timer" id="examTimer">
+    <div class="exam-topbar">
+      <a class="exam-logo" href="#" aria-label="EXAMLY">EXAM<span>LY</span></a>
+
+      <div class="exam-meta">
+        <div class="student-info">
+          <span>STUDENT</span>
+          <strong id="studentName">Donia Mahmoud</strong>
+        </div>
+
+        <div class="subject-info">
+          <span>SUBJECT</span>
+          <strong>Web Development</strong>
+        </div>
+
+        <div class="exam-info">
+          <span>EXAM TYPE</span>
+          <strong>Final Examination</strong>
+        </div>
+      </div>
+
+      <div class="live-status"><i></i> LIVE EXAM</div>
+    </div>
+
+    <div class="timer-row">
+      <div class="timer-label">
+        <span>TIME REMAINING</span>
+        <strong class="timer-time" id="timeText">2:00</strong>
+      </div>
+
+      <div class="scene">
+        <div class="track">
+          <div class="fill" id="fill"></div>
+
+          <div class="reaper" id="reaper">
+            <svg class="reaper-svg" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+              <g class="scythe">
+                <line x1="58" y1="4" x2="50" y2="98" stroke="#ff5265" stroke-width="3" stroke-linecap="round"/>
+                <path d="M58 4 C38 -2 20 10 12 30 C28 18 44 16 58 22 Z" fill="#ff5265"/>
+              </g>
+
+              <path class="cloak" d="M30 34 C26 18 48 18 44 34 C50 42 54 58 58 76 L64 98 L8 98 L14 76 C18 58 24 42 30 34 Z" fill="#ff5265"/>
+
+              <ellipse cx="37" cy="31" rx="5.5" ry="6.5" fill="#15181e"/>
+              <circle cx="35" cy="30" r="1.2" fill="#fff"/>
+              <circle cx="39.5" cy="30" r="1.2" fill="#fff"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="student">
+          <svg class="student-svg" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 30 V62 H30 M14 62 V78 M30 62 V78" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20 58 H50 V76" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15 30 Q24 24 30 30 L31 60 L15 60 Z" fill="#fff"/>
+
+            <g class="head">
+              <circle cx="24" cy="17" r="8" fill="#fff"/>
+              <path class="sweat" d="M33 10 q-3 5 0 6 q3 -1 0 -6 Z" fill="#4fc3f7"/>
+            </g>
+
+            <path class="arm" d="M24 36 L42 48 L60 43" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="50" y="46" width="48" height="4" rx="1" fill="#fff"/>
+            <rect x="56" y="50" width="3" height="28" fill="#fff"/>
+            <rect x="92" y="50" width="3" height="28" fill="#fff"/>
+            <rect x="62" y="42" width="22" height="4" rx="1" fill="#fff"/>
+            <path d="M80 42 L85 20 L88 20 L84 42 Z" fill="#fff"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="exam-layout" id="examLayout">
+    <aside class="left-side" id="leftSide">
+      <section class="card questions" id="questions">
+        <div class="section-heading">
+          <div>
+            <span class="heading-kicker">EXAM OVERVIEW</span>
+            <h3>Question navigator</h3>
+          </div>
+
+          <span class="question-total" id="navigatorTotal">20 Q</span>
+        </div>
+
+        <div class="question-nums" id="questionNums">
+          <button class="question-num active" type="button" data-question="1">1</button>
+          <button class="question-num" type="button" data-question="2">2</button>
+          <button class="question-num" type="button" data-question="3">3</button>
+          <button class="question-num" type="button" data-question="4">4</button>
+          <button class="question-num" type="button" data-question="5">5</button>
+          <button class="question-num" type="button" data-question="6">6</button>
+          <button class="question-num" type="button" data-question="7">7</button>
+          <button class="question-num" type="button" data-question="8">8</button>
+          <button class="question-num" type="button" data-question="9">9</button>
+          <button class="question-num" type="button" data-question="10">10</button>
+          <button class="question-num" type="button" data-question="11">11</button>
+          <button class="question-num" type="button" data-question="12">12</button>
+          <button class="question-num" type="button" data-question="13">13</button>
+          <button class="question-num" type="button" data-question="14">14</button>
+          <button class="question-num" type="button" data-question="15">15</button>
+          <button class="question-num" type="button" data-question="16">16</button>
+          <button class="question-num" type="button" data-question="17">17</button>
+          <button class="question-num" type="button" data-question="18">18</button>
+          <button class="question-num" type="button" data-question="19">19</button>
+          <button class="question-num" type="button" data-question="20">20</button>
+        </div>
+
+        <div class="question-info">
+          <span class="legend answered">Answered</span>
+          <span class="legend not-answered">Needs review</span>
+          <span class="legend marked">Marked for review</span>
+          <span class="legend current">Current question</span>
+        </div>
+
+        <div class="navigator-summary">
+          <span>Answered questions</span>
+          <strong><b id="answeredCount">0</b> / 20</strong>
+        </div>
+
+        <div class="summary-track">
+          <span id="answeredProgress"></span>
+        </div>
+      </section>
+
+      <section class="hints" id="hints">
+        <div class="hints-icon">✦</div>
+        <span class="heading-kicker">QUICK REMINDER</span>
+        <h3>Stay focused.</h3>
+        <p>Read each question carefully and review any question you have marked before submitting.</p>
+      </section>
+    </aside>
+
+    <section class="question-area" id="questionArea">
+      <div class="question-box" id="questionBox">
+        <div class="question-head">
+          <div class="question-count">
+            <span>QUESTION</span>
+            <strong id="currentNum">1</strong>
+            <small>OF <b id="totalNum">20</b></small>
+          </div>
+
+          <div class="question-progress-wrap">
+            <div class="progress-copy">
+              <span>Exam progress</span>
+              <strong id="progressPercent">5%</strong>
+            </div>
+
+            <div class="progress">
+              <div class="progress-fill" id="progressFill" style="width:5%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-content">
+          <div class="question-type">
+            <span></span> MULTIPLE CHOICE QUESTION
+          </div>
+
+          <h2 id="questionText">Which of the following is used to create responsive web design?</h2>
+
+          <p class="question-instruction">Select one correct answer from the options below.</p>
+
+          <div class="answers" id="answers">
+            <label class="answer">
+              <input type="radio" name="answer" value="A">
+              <span class="answer-letter">A</span>
+              <span class="answer-text">CSS Media Queries</span>
+              <span class="answer-check">✓</span>
+            </label>
+
+            <label class="answer">
+              <input type="radio" name="answer" value="B">
+              <span class="answer-letter">B</span>
+              <span class="answer-text">JavaScript Functions</span>
+              <span class="answer-check">✓</span>
+            </label>
+
+            <label class="answer">
+              <input type="radio" name="answer" value="C">
+              <span class="answer-letter">C</span>
+              <span class="answer-text">HTML Tables</span>
+              <span class="answer-check">✓</span>
+            </label>
+
+            <label class="answer">
+              <input type="radio" name="answer" value="D">
+              <span class="answer-letter">D</span>
+              <span class="answer-text">PHP Variables</span>
+              <span class="answer-check">✓</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="question-actions">
+          <button class="btn btn-outline" id="prevQuestion" type="button">← Previous</button>
+          <button class="btn btn-mark" id="markBtn" type="button">⚑ <span>Mark for review</span></button>
+          <button class="btn btn-primary" id="nextQuestion" type="button">Next question <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="right-side" id="rightSide">
+      <section class="card camera-box" id="cameraBox">
+        <div class="section-heading camera-heading">
+          <div>
+            <span class="heading-kicker">EXAM MONITORING</span>
+            <h3>Camera preview</h3>
+          </div>
+
+          <span class="camera-state" id="cameraState"><i></i> Pending</span>
+        </div>
+
+        <div class="camera-wrap">
+          <video id="cameraVideo" autoplay muted playsinline></video>
+
+          <div class="camera-placeholder" id="cameraPlaceholder">
+            <span>◉</span>
+            <strong>Camera preview</strong>
+            <small>Waiting for camera permission</small>
+          </div>
+
+          <div class="face-frame"></div>
+          <span class="camera-live"><i></i> LIVE</span>
+        </div>
+
+        <div class="camera-info">
+          <span>Camera status</span>
+          <strong id="cameraStatusText">Connecting to camera...</strong>
+        </div>
+      </section>
+
+      <section class="card calculator" id="calculator">
+        <button class="card-toggle" id="calcBtn" type="button" aria-expanded="true">
+          <span class="calc-icon">▦</span>
+          <span>Calculator</span>
+          <span class="chev">⌃</span>
+        </button>
+
+        <div class="calc-box" id="calcBox">
+          <div class="calc-display">
+            <small>EXAM CALCULATOR</small>
+            <output id="calcDisplay" aria-live="polite">0</output>
+          </div>
+
+          <div class="calc-keys">
+            <button type="button" data-calc="clear" class="calc-function">AC</button>
+            <button type="button" data-calc="back" class="calc-function">⌫</button>
+            <button type="button" data-calc="operator" data-value="÷" class="calc-operator">÷</button>
+            <button type="button" data-calc="operator" data-value="×" class="calc-operator">×</button>
+
+            <button type="button" data-calc="digit" data-value="7">7</button>
+            <button type="button" data-calc="digit" data-value="8">8</button>
+            <button type="button" data-calc="digit" data-value="9">9</button>
+            <button type="button" data-calc="operator" data-value="−" class="calc-operator">−</button>
+
+            <button type="button" data-calc="digit" data-value="4">4</button>
+            <button type="button" data-calc="digit" data-value="5">5</button>
+            <button type="button" data-calc="digit" data-value="6">6</button>
+            <button type="button" data-calc="operator" data-value="+" class="calc-operator">+</button>
+
+            <button type="button" data-calc="digit" data-value="1">1</button>
+            <button type="button" data-calc="digit" data-value="2">2</button>
+            <button type="button" data-calc="digit" data-value="3">3</button>
+            <button type="button" data-calc="equals" class="calc-equals">=</button>
+
+            <button type="button" data-calc="digit" data-value="0" class="calc-zero">0</button>
+            <button type="button" data-calc="decimal">.</button>
+            <button type="button" data-calc="sign">±</button>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="bottom-bar" id="bottomBar">
+    <div class="footer-progress">
+      <span class="footer-dot"></span>
+      <span>Keep going — you're doing great.</span>
+    </div>
+
+    <button class="btn btn-submit" id="submitBtn" type="button">
+      Submit exam <span>→</span>
+    </button>
+  </footer>
+
+  <script type="module" src="/ts/pages/exam.js"></script>
+</body>
+</html> -->

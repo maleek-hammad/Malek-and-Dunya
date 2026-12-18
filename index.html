@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EXAMLY - Smart Exam Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./Css/pages/landing.css" />
+
+    <script>
+      try {
+        var t =
+          localStorage.getItem("examly-theme") ||
+          (matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light");
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+      defer
+    ></script>
+    <script src="/ts/pages/landing.js" defer></script>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="#home" class="logo">EXAM<span>LY</span></a>
+      <div class="nav-links">
+        <a href="#home">Home</a><a href="#features">Features</a
+        ><a href="#about">About</a><a href="#feedback">Reviews</a>
+      </div>
+      <div class="auth-buttons">
+        <button
+          class="lamp"
+          id="lamp"
+          type="button"
+          aria-label="Toggle light and dark mode"
+          aria-pressed="true"
+        >
+          <svg viewBox="0 0 48 64" aria-hidden="true">
+            <polygon class="cone" points="12,24 36,24 46,62 2,62" />
+            <path class="shade" d="M10 24 L16 8 H32 L38 24 Z" />
+            <circle class="bulb" cx="24" cy="26" r="5" />
+            <path class="cord" d="M35 20 V30" />
+            <circle class="pull" cx="35" cy="33" r="2.6" />
+          </svg>
+        </button>
+        <!-- <button class="login-btn" id="login-btn" type="button">Login</button> -->
+        <button class="signup-btn" id="signup-btn" type="button">
+          Get Start
+        </button>
+      </div>
+    </nav>
+
+    <header class="hero" id="home">
+      <div class="hero-glow g1"></div>
+      <div class="hero-glow g2"></div>
+      <div class="hero-content">
+        <p class="small-title">Smart exam experience</p>
+        <h1>Test Your <span>Knowledge.</span></h1>
+        <p class="description">
+          Challenge yourself, track your progress and discover your potential.
+        </p>
+        <button class="start-btn" type="button">Start Your Challenge</button>
+      </div>
+      <!-- بدايه الفيديو من هنا  -->
+      <div class="scene" aria-hidden="true">
+        <video
+          class="scroll-video"
+          muted
+          playsinline
+          preload="auto"
+          disablepictureinpicture
+        >
+          <source src="/assets/video.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-bottom-shape" aria-hidden="true">
+        <svg viewBox="0 0 1440 150" preserveAspectRatio="none">
+          <path
+            d="M0,75 C180,145 330,135 510,75 C700,10 820,20 1000,75 C1180,130 1300,130 1440,55 L1440,150 L0,150 Z"
+          />
+        </svg>
+      </div>
+    </header>
+
+    <main>
+      <section class="features-section" id="features">
+        <div class="section-heading">
+          <p class="section-tag">Our features</p>
+          <h2>Everything You Need to <span>Succeed</span></h2>
+          <p>Simple tools that make practicing for exams easier and smarter.</p>
+        </div>
+        <div class="features-container">
+          <article class="feature-card feature-main">
+            <div class="feature-icon">
+              <i class="fa-solid fa-file-circle-check"></i>
+            </div>
+            <h3>Online Exams</h3>
+            <p>
+              Take interactive exams and assessments from any device, anytime.
+            </p>
+            <a href="#about" class="feature-link"
+              >Explore more <i class="fa-solid fa-arrow-right"></i
+            ></a>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <h3>Track Your Progress</h3>
+            <p>
+              See your results over time and find your strengths and weak spots.
+            </p>
+            <a href="#about" class="feature-link"
+              >Explore more <i class="fa-solid fa-arrow-right"></i
+            ></a>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-stopwatch"></i>
+            </div>
+            <h3>Time Management</h3>
+            <p>
+              Build speed with timed practice that feels like the real exam.
+            </p>
+            <a href="#about" class="feature-link"
+              >Explore more <i class="fa-solid fa-arrow-right"></i
+            ></a>
+          </article>
+        </div>
+      </section>
+
+      <div class="section-wave wave-to-about" aria-hidden="true">
+        <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+          <path
+            d="M0,55 C190,125 330,120 520,65 C720,5 850,10 1030,65 C1200,115 1320,105 1440,35 L1440,130 L0,130 Z"
+          />
+        </svg>
+      </div>
+      <section class="about-section" id="about">
+        <div class="about-content">
+          <p class="section-tag">About EXAMLY</p>
+          <h2>More Than Exams. <span>A Smarter Way to Learn.</span></h2>
+          <p>
+            EXAMLY is an online exam platform that helps students test their
+            knowledge, sharpen their skills and follow their progress.
+          </p>
+          <div class="about-points">
+            <div class="about-point">
+              <i class="fa-solid fa-circle-check"></i
+              ><span>Smart online assessments</span>
+            </div>
+            <div class="about-point">
+              <i class="fa-solid fa-circle-check"></i
+              ><span>Personal performance tracking</span>
+            </div>
+            <div class="about-point">
+              <i class="fa-solid fa-circle-check"></i
+              ><span>A better learning experience</span>
+            </div>
+          </div>
+          <a href="#features" class="about-btn"
+            >Explore features <i class="fa-solid fa-arrow-right"></i
+          ></a>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-no">1</span>
+            <div>
+              <h3>Pick an exam</h3>
+              <p>Choose a subject and start a timed exam in one click.</p>
+            </div>
+            <i class="fa-solid fa-list-check"></i>
+          </li>
+          <li class="step">
+            <span class="step-no">2</span>
+            <div>
+              <h3>Answer against the clock</h3>
+              <p>A live timer and progress bar keep you on pace.</p>
+            </div>
+            <i class="fa-solid fa-stopwatch"></i>
+          </li>
+          <li class="step">
+            <span class="step-no">3</span>
+            <div>
+              <h3>Review your result</h3>
+              <p>See your score instantly and learn from every mistake.</p>
+            </div>
+            <i class="fa-solid fa-chart-line"></i>
+          </li>
+        </ol>
+        <div class="stats">
+          <div>
+            <b><em data-to="500">500</em>+</b><span>Practice questions</span>
+          </div>
+          <div>
+            <b><em data-to="92">92</em>%</b><span>Average score</span>
+          </div>
+          <div><b>24/7</b><span>Access from any device</span></div>
+        </div>
+      </section>
+      <!-- هنا الاشكال اللي بال svg بتفصل السكشنز ببعض  -->
+
+      <div class="section-wave wave-to-feedback" aria-hidden="true">
+        <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+          <path
+            d="M0,35 C180,105 340,115 520,65 C720,10 850,5 1030,60 C1200,110 1320,115 1440,45 L1440,130 L0,130 Z"
+          />
+        </svg>
+      </div>
+
+      <section class="feedback-section" id="feedback">
+        <div class="section-heading">
+          <p class="section-tag">Student feedback</p>
+          <h2>What Our Students <span>Say</span></h2>
+          <p>Real experiences from our learning community.</p>
+        </div>
+        <div class="feedback-container">
+          <div class="feedback-slider">
+            <article class="feedback-card">
+              <div class="feedback-stars" aria-label="5 out of 5 stars"></div>
+              <p class="feedback-text">
+                “ايه ياربي الامتحانات دي انا محامي يارب بشمهندس ياسر ميشوفش
+                الموقع ده ”
+              </p>
+              <div class="feedback-user">
+                <div class="user-avatar">S</div>
+                <div>
+                  <h4>محمد محمود الليدر</h4>
+                  <span>Computer Science Student</span>
+                </div>
+              </div>
+            </article>
+            <article class="feedback-card">
+              <div class="feedback-stars" aria-label="5 out of 5 stars"></div>
+              <p class="feedback-text">“ اصحييي يمحمااااا الساعه 8 ”</p>
+              <div class="feedback-user">
+                <div class="user-avatar">M</div>
+                <div>
+                  <h4>مالك محمد</h4>
+                  <span>University Student</span>
+                </div>
+              </div>
+            </article>
+            <article class="feedback-card">
+              <div class="feedback-stars" aria-label="5 out of 5 stars"></div>
+              <p class="feedback-text">“ متكلمنيش تاني ”</p>
+              <div class="feedback-user">
+                <div class="user-avatar">N</div>
+                <div>
+                  <h4>دنيا محمود</h4>
+                  <span>EXAMLY User</span>
+                </div>
+              </div>
+            </article>
+          </div>
+          <!-- <div class="feedback-dots">
+            <button
+              class="feedback-dot"
+              type="button"
+              aria-label="Show review 1"
+            ></button>
+            <button
+              class="feedback-dot"
+              type="button"
+              aria-label="Show review 2"
+            ></button>
+            <button
+              class="feedback-dot"
+              type="button"
+              aria-label="Show review 3"
+            ></button>
+          </div> -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="#home" class="logo">EXAM<span>LY</span></a>
+          <p>Learn smarter, practice better, and achieve more with EXAMLY.</p>
+        </div>
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <a href="#home">Home</a><a href="#features">Features</a
+          ><a href="#about">About Us</a>
+        </div>
+        <div class="footer-links">
+          <h3>Support</h3>
+          <a href="#feedback">Student Reviews</a
+          ><a href="mailto:support@examly.com">Contact Us</a
+          ><a href="#feedback">FAQs</a>
+        </div>
+        <div class="footer-social">
+          <h3>Follow Us</h3>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"
+              ><i class="fa-brands fa-facebook-f"></i
+            ></a>
+            <a href="#" aria-label="Instagram"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+            <a href="#" aria-label="LinkedIn"
+              ><i class="fa-brands fa-linkedin-in"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 EXAMLY. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

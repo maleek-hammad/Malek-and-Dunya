@@ -1,0 +1,197 @@
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examora - Log In</title>
+    <link rel="stylesheet" href="Css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="page-login">
+
+    <div class="auth-container">
+            <div class="wave-bg">
+            <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28" preserveAspectRatio="none">
+                <defs><path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" /></defs>
+                <g class="parallax">
+                    <use href="#gentle-wave" x="48" y="0" fill="rgba(30, 58, 138, 0.08)" />
+                    <use href="#gentle-wave" x="48" y="3" fill="rgba(6, 182, 212, 0.12)" />
+                </g>
+            </svg>
+        </div>
+        <div class="form-section sign-in-form">
+            <form action="#" class="auth-form">
+                <h2>Welcome Back!</h2>
+                <p>Log in to continue your journey</p>
+                <div class="input-group"><i class="far fa-envelope"></i><input type="email" placeholder="Email Address" required></div>
+                <div class="input-group"><i class="fas fa-lock"></i><input type="password" placeholder="Password" required></div>
+                <button type="button" class="btn-primary">Log In <i class="fas fa-arrow-right"></i></button>
+                <div class="social-login-icons">
+                    <button type="button" class="social-icon-btn"><i class="fab fa-google"></i></button>
+                    <button type="button" class="social-icon-btn"><i class="fab fa-facebook-f"></i></button>
+                </div>
+            </form>
+        </div>
+
+        <a href="signup.html" class="welcome-section" id="welcomeSection">
+            <div class="welcome-content">
+                <h1>Your Success <br><span class="highlight">Starts Here</span></h1>
+                <p>Take exams, track your progress, and achieve more.</p>
+                <div class="btn-toggle">Sign Up</div>
+            </div>
+        </a>
+
+        <div id="signup"></div>
+    </div>
+
+</body>
+</html> -->
+<!-- zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examora - Sign Up</title>
+    <link rel="stylesheet" href="Css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="page-signup">
+
+    <div class="auth-container">
+        
+        <!-- التموج -->
+        <div class="wave-bg">
+            <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28" preserveAspectRatio="none">
+                <defs><path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" /></defs>
+                <g class="parallax">
+                    <use href="#gentle-wave" x="48" y="0" fill="rgba(30, 58, 138, 0.08)" />
+                    <use href="#gentle-wave" x="48" y="3" fill="rgba(6, 182, 212, 0.12)" />
+                </g>
+            </svg>
+        </div>
+
+        <!-- فورم الساين -->
+        <div class="form-section sign-up-form">
+            <form action="#" class="auth-form">
+                <div class="header-row">
+                    <h2>Sign Up</h2>
+                </div>
+                <p>Fill in your details to get started</p>
+                
+                <h4><i class="fas fa-user"></i> Personal Information</h4>
+                <div class="grid-2">
+                    <div class="input-group"><i class="far fa-user"></i><input type="text" placeholder="Full Name"></div>
+                    <div class="input-group"><i class="far fa-envelope"></i><input type="email" placeholder="Email"></div>
+                    <div class="input-group"><i class="fas fa-lock"></i><input type="password" placeholder="Password"></div>
+                    <div class="input-group"><i class="fas fa-lock"></i><input type="password" placeholder="Confirm Password"></div>
+                </div>
+
+                <h4><i class="fas fa-graduation-cap"></i> Academic Information</h4>
+                <div class="grid-2">
+                    <div class="input-group select-group"><i class="fas fa-university"></i><select><option>University</option></select></div>
+                    <div class="input-group select-group"><i class="fas fa-building"></i><select><option>Faculty</option></select></div>
+                    <div class="input-group select-group"><i class="fas fa-calendar-alt"></i><select><option>Academic Year</option></select></div>
+                    <div class="input-group"><i class="far fa-star"></i><input type="text" placeholder="GPA (Optional)"></div>
+                </div>
+
+                <label class="terms"><input type="checkbox"> I agree to <a href="#">Terms & Conditions</a></label>
+                <button type="button" class="btn-primary">Create Account <i class="fas fa-rocket"></i></button>
+                
+                <div class="social-login-icons">
+                    <button type="button" class="social-icon-btn"><i class="fab fa-google"></i></button>
+                    <button type="button" class="social-icon-btn"><i class="fab fa-facebook-f"></i></button>
+                </div>
+            </form>
+        </div>
+
+        <!-- الستارة -->
+        <a href="login.html" class="welcome-section" id="welcomeSection">
+            <div class="welcome-content">
+                <h1>Create Your <br><span class="highlight">Account</span></h1>
+                <p>Start your learning journey with Examora today.</p>
+                <div class="btn-toggle">Log In</div>
+            </div>
+        </a>
+
+        <!-- الهدف -->
+        <div id="login"></div>
+    </div>
+
+</body>
+</html> -->
+
+
+
+// ___________validation____________
+
+// let smallRegex: RegExp = /^[a-z]+$/;
+// interface Login {
+//    email:string
+//    password:string
+// }
+
+// interface Signup extends Login {
+//   firstName: string;
+//   lastName: string;
+//   email: string;
+//   password: string;
+//   confirmPassword: string;
+// }
+
+// let errorSpan = document.getElementById("error")
+
+// function validateSignup(user:Signup) {
+//    if (!smallRegex.test(user.fullName)) {
+//       errorSpan.innerText ="must have a capital letter"
+//    }
+// }
+
+// function validateFirstName(data: SignUp) {
+//       if (data.firstName.trim() === "") {
+//         firstNameError.textContent = "Field is Required";
+//       } else if (!/^[A-Z][a-z]*$/.test(data.firstName.trim())) {
+//         firstNameError.textContent = "Enter a Valid Name";
+//       } else {
+//         firstNameError.textContent = "";
+//       }
+
+// }
+
+// firstNameInput.addEventListener("input", () => {
+//   const error = validateFirstName(firstNameInput.value);
+
+//   firstNameError.textContent = error;
+// });
+
+// firstNameInput.addEventListener("input", (event) => {
+//   const input = event.currentTarget as HTMLInputElement;
+
+//   const error = validateFirstName(input.value);
+
+//   firstNameError.textContent = error;
+// });
+// function validateFirstName(value: string): string {
+//   if (value.trim() === "") {
+//     return "Field is Required";
+//   } else if (!/^[A-Z][a-z]*$/.test(value.trim())) {
+//     return "Enter a Valid Name";
+//   } else {
+//     return "";
+//   }
+// }
+
+
+
+
+<!-- 
+
+
+
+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
+
+
+-->
