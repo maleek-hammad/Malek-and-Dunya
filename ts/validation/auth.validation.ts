@@ -1,5 +1,3 @@
-
-
 let firstNameInput = document.getElementById("firstName") as HTMLInputElement;
 let lastNameInput = document.getElementById("lastName") as HTMLInputElement;
 let emailInput = document.getElementById("signupEmail") as HTMLInputElement;

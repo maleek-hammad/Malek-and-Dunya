@@ -1,24 +1,17 @@
-import { arrOfUsers } from "../../db/auth.db.js";
+import { addUser, arrOfUsers, type SignUp } from "../../db/auth.db.js";
 import { validateSignup } from "../../validation/auth.validation.js";
- interface SignUp {
-  fullName: string;
-  email: string;
-  password: string;
-  confirmPassword: string;
-}
+
 
 let firstNameInput = document.getElementById("firstName") as HTMLInputElement;
+
 let lastNameInput = document.getElementById("lastName") as HTMLInputElement;
 let emailInput = document.getElementById("signupEmail") as HTMLInputElement;
 let passwordInput = document.getElementById("signupPassword") as HTMLInputElement;
-let cpasswordInput = document.getElementById(
-  "confirmPassword",
-) as HTMLInputElement;
-
+let cpasswordInput = document.getElementById("confirmPassword") as HTMLInputElement;
 let submitBtn = document.getElementById("btn-primary") as HTMLInputElement;
-function pushOnArrayOfUsers(user:SignUp):void {
-    arrOfUsers.push(user)
-}
+
+
+
 
 
 function getInputs():SignUp {
@@ -30,19 +23,36 @@ function getInputs():SignUp {
     };
 }
 
+
+
+function checkEmailExist(input: SignUp):SignUp|undefined {
+
+        let foundUser = arrOfUsers.find((user) => {
+            return user.email === input.email 
+        });
+    return foundUser
+}
+
+
 submitBtn.addEventListener('click',(e)=>{
     e.preventDefault()
 
     let user = getInputs()
     let checker:boolean = validateSignup(user)
-    if (checker) {
-        pushOnArrayOfUsers(user);
-        localStorage.setItem("user",JSON.stringify(user))   
-        window.location.replace('./welcome.html')
-    }else{
-        alert('Tasnem')
+    let emailBoolean = checkEmailExist(user);
+    if (emailBoolean) {
+        alert('email exist')
+    }
+    else{
+
+        if (checker) {
+            addUser(user);
+            
+            window.location.replace('./welcome.html')
+        }else{
+            alert('Tasnem')
+        }
     }
 
 
 })
-

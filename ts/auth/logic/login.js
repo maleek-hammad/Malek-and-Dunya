@@ -8,19 +8,19 @@ function getLoginInputs() {
         password: passwordInput.value,
     };
 }
-function checkUserExist(user) {
-    if (!(user.email == arrOfUsers[0]?.email && user.password == arrOfUsers[0]?.password)) {
-        return false;
-    }
-    return true;
+function checkUserExist(input) {
+    let foundUser = arrOfUsers.find((user) => {
+        return user.email === input.email && user.password === input.password;
+    });
+    return foundUser;
 }
 submitBtn.addEventListener('click', (e) => {
     e.preventDefault();
     let user = getLoginInputs();
-    if (checkUserExist(user)) {
-        alert('login sucess');
-        localStorage.setItem("currentuser", JSON.stringify(arrOfUsers[0]));
-        window.location.replace("./welcome.html");
+    let foundUser = checkUserExist(user);
+    if (foundUser) {
+        sessionStorage.setItem("currentUser", JSON.stringify(foundUser));
+        window.location.href = "./welcome.html";
     }
     else {
         alert('login failed');
