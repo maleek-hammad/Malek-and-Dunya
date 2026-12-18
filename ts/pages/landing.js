@@ -261,3 +261,27 @@
         ScrollTrigger.refresh();
     });
 })();
+
+
+
+
+
+
+
+let signUpbtn = document.getElementById('signup-btn')
+
+signUpbtn.addEventListener('click',()=>{
+    window.location.href ='./html/auth.html'
+})
+
+console.log(loginbtn);
+console.log(signUpbtn);
+
+
+
+
+
+
+
+
+

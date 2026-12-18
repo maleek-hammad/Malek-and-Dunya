@@ -1,15 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../Css/pages/welcome.css">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ede8e2">
+  <title>Welcome to Examly</title>
+
+  <link rel="stylesheet" href="../Css/pages/welcome.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script type="module" src="/ts/pages/welcome.js"></script>
 </head>
 <body>
-    <div id="userename">
-        <h1 id="welcome-username"> Hello </h1>
-    </div>
-    <script type="module" src="/ts/pages/welcome.js"></script>
+  <main class="exam-welcome">
+    <div class="welcome-background" aria-hidden="true"></div>
+
+    <section class="notebook-layout" aria-labelledby="welcome-heading">
+      <article class="notebook">
+        <div class="paper-content">
+          <div class="folded-paper" aria-hidden="true">
+            <div class="fold-half fold-left">
+              <span class="fold-mark">EXAMLY</span>
+            </div>
+            <div class="fold-half fold-right">
+              <span class="fold-star">✳</span>
+            </div>
+          </div>
+
+          <div class="revealed-content">
+            <p class="paper-kicker"><span></span> YOUR SPACE TO LEARN</p>
+
+            <h1 id="welcome-heading">
+              What would you like<br>
+              to do <span>today?</span>
+            </h1>
+
+            <p class="paper-subtitle">
+              Join an exam with a code or create your own in minutes.
+            </p>
+
+            <div class="action-cards">
+              <article class="exam-action join-action">
+                <div class="action-card-top">
+                  <span class="action-label">EXAM SLIP #01</span>
+                  <span class="action-symbol" aria-hidden="true">↗</span>
+                </div>
+
+                <div class="action-illustration join-illustration" aria-hidden="true">
+                  <span class="ticket-hole"></span>
+                  <span class="ticket-line"></span>
+                  <span class="ticket-star">✳</span>
+                </div>
+
+                <h2>Join Exam</h2>
+                <p>Have a code? Enter your exam and get started.</p>
+
+                <a class="exam-button join-button" href="./exam.html">
+                  Join Now <span aria-hidden="true">→</span>
+                </a>
+              </article>
+
+              <article class="exam-action create-action">
+                <div class="action-card-top">
+                  <span class="action-label">TEACHER'S NOTE</span>
+                  <span class="action-symbol" aria-hidden="true">✎</span>
+                </div>
+
+                <div class="action-illustration create-illustration" aria-hidden="true">
+                  <span class="pencil-shape"></span>
+                  <span class="pencil-spark">✦</span>
+                </div>
+
+                <h2>Create Exam</h2>
+                <p>Build questions, set the timer, and share with students.</p>
+
+                <a class="exam-button create-button" href="./Create.html">
+                  Create Exam <span aria-hidden="true">→</span>
+                </a>
+              </article>
+            </div>
+
+            <footer class="paper-footer">
+              <span><i></i> FOCUS · PREPARE · ACHIEVE</span>
+              <span>EXAMLY <b>✳</b></span>
+            </footer>
+          </div>
+        </div>
+
+        <div class="binder-rings" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </article>
+
+      <aside class="sticky-note note-reminder" aria-label="Before you begin reminder">
+        <span class="note-pin" aria-hidden="true"></span>
+        <span class="note-label">A LITTLE REMINDER</span>
+        <h2>Before you begin</h2>
+        <ul>
+          <li>Check your connection</li>
+          <li>Keep your exam code ready</li>
+          <li>Take your time</li>
+        </ul>
+        <span class="note-doodle" aria-hidden="true">✳</span>
+      </aside>
+
+      <aside class="sticky-note note-tips" aria-label="Exam tips">
+        <span class="note-clip" aria-hidden="true"></span>
+        <span class="note-label">FIELD NOTES</span>
+        <h2>Exam day tips</h2>
+        <ul>
+          <li>Keep an eye on the timer</li>
+          <li>Review before you submit</li>
+        </ul>
+        <span class="note-check" aria-hidden="true">✓</span>
+      </aside>
+
+      <aside class="sticky-note note-teacher" aria-label="Teacher's corner">
+        <span class="note-pin" aria-hidden="true"></span>
+        <span class="note-label">TEACHER'S CORNER</span>
+        <h2>Make it count.</h2>
+        <p>Clear questions make confident students.</p>
+        <span class="teacher-star" aria-hidden="true">✦</span>
+      </aside>
+
+      <span class="paper-spark spark-one" aria-hidden="true">✦</span>
+      <span class="paper-spark spark-two" aria-hidden="true">✳</span>
+      <span class="paper-spark spark-three" aria-hidden="true">✦</span>
+    </section>
+  </main>
 </body>
 </html>

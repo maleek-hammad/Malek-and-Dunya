@@ -9,4 +9,4 @@ goSignup.addEventListener("click", () => {
 
 goLogin.addEventListener("click", () => {
   authContainer.classList.remove("signup-mode");
-});
+})

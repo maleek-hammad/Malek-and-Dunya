@@ -5,11 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>EXAMLY - Smart Exam Experience</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"/>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
-    <link rel="stylesheet" href="./Css/pages/landing.css"/>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./Css/pages/landing.css" />
 
-<script>
+    <script>
       try {
         var t =
           localStorage.getItem("examly-theme") ||
@@ -37,19 +43,25 @@
         ><a href="#about">About</a><a href="#feedback">Reviews</a>
       </div>
       <div class="auth-buttons">
-         <!-- ده الاباجوره والرسم بتاعه بال svg   -->
         <button
-          class="lamp" id="lamp"type="button" aria-label="Toggle light and dark mode" aria-pressed="true" >
-          <svg viewBox="0 0 48 64" aria-hidden="true"> 
+          class="lamp"
+          id="lamp"
+          type="button"
+          aria-label="Toggle light and dark mode"
+          aria-pressed="true"
+        >
+          <svg viewBox="0 0 48 64" aria-hidden="true">
             <polygon class="cone" points="12,24 36,24 46,62 2,62" />
             <path class="shade" d="M10 24 L16 8 H32 L38 24 Z" />
             <circle class="bulb" cx="24" cy="26" r="5" />
-            <path class="cord" d="M35 20 V30" />           
+            <path class="cord" d="M35 20 V30" />
             <circle class="pull" cx="35" cy="33" r="2.6" />
           </svg>
         </button>
-        <button class="login-btn" type="button">Login</button>
-        <button class="signup-btn" type="button">Sign Up</button>
+        <!-- <button class="login-btn" id="login-btn" type="button">Login</button> -->
+        <button class="signup-btn" id="signup-btn" type="button">
+          Get Start
+        </button>
       </div>
     </nav>
 
@@ -62,19 +74,21 @@
         <p class="description">
           Challenge yourself, track your progress and discover your potential.
         </p>
-        <button class="start-btn" type="button">
-          Start Your Challenge
-        </button>
+        <button class="start-btn" type="button">Start Your Challenge</button>
       </div>
-  <!-- بدايه الفيديو من هنا  -->
+      <!-- بدايه الفيديو من هنا  -->
       <div class="scene" aria-hidden="true">
-        <video 
-          class="scroll-video"muted playsinline preload="auto" disablepictureinpicture>
+        <video
+          class="scroll-video"
+          muted
+          playsinline
+          preload="auto"
+          disablepictureinpicture
+        >
           <source src="/assets/video.mp4" type="video/mp4" />
         </video>
       </div>
       <div class="hero-shade" aria-hidden="true"></div>
-     // هنا الاشكال اللي بال svg بتفصل السكشنز ببعض 
       <div class="hero-bottom-shape" aria-hidden="true">
         <svg viewBox="0 0 1440 150" preserveAspectRatio="none">
           <path
@@ -130,7 +144,6 @@
           </article>
         </div>
       </section>
-      
 
       <div class="section-wave wave-to-about" aria-hidden="true">
         <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
@@ -220,45 +233,37 @@
         <div class="feedback-container">
           <div class="feedback-slider">
             <article class="feedback-card">
-              <div class="feedback-stars" aria-label="5 out of 5 stars">
-                
-              </div>
+              <div class="feedback-stars" aria-label="5 out of 5 stars"></div>
               <p class="feedback-text">
-                “ايه ياربي الامتحانات دي انا  محامي يارب بشمهندس ياسر ميشوفش الموقع ده ”
+                “ايه ياربي الامتحانات دي انا محامي يارب بشمهندس ياسر ميشوفش
+                الموقع ده ”
               </p>
               <div class="feedback-user">
                 <div class="user-avatar">S</div>
                 <div>
-                  <h4> محمد محمود الليدر </h4>
+                  <h4>محمد محمود الليدر</h4>
                   <span>Computer Science Student</span>
                 </div>
               </div>
             </article>
             <article class="feedback-card">
-              <div class="feedback-stars" aria-label="5 out of 5 stars">
-              </div>
-              <p class="feedback-text">
-                “ اصحييي يمحمااااا الساعه 8  ”
-              </p>
+              <div class="feedback-stars" aria-label="5 out of 5 stars"></div>
+              <p class="feedback-text">“ اصحييي يمحمااااا الساعه 8 ”</p>
               <div class="feedback-user">
                 <div class="user-avatar">M</div>
                 <div>
-                  <h4> مالك محمد </h4>
+                  <h4>مالك محمد</h4>
                   <span>University Student</span>
                 </div>
               </div>
             </article>
             <article class="feedback-card">
-              <div class="feedback-stars" aria-label="5 out of 5 stars">
-                
-              </div>
-              <p class="feedback-text">
-                “ متكلمنيش تاني ”
-              </p>
+              <div class="feedback-stars" aria-label="5 out of 5 stars"></div>
+              <p class="feedback-text">“ متكلمنيش تاني ”</p>
               <div class="feedback-user">
                 <div class="user-avatar">N</div>
                 <div>
-                  <h4>دنيا محمود </h4>
+                  <h4>دنيا محمود</h4>
                   <span>EXAMLY User</span>
                 </div>
               </div>

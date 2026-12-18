@@ -1,19 +1,4 @@
-// interface SignUp {
-//   firstName: string;
-//   lastName: string;
-//   email: string;
-//   password: string;
-//   confirmPassword: string;
-//   terms: boolean;
-// }
-// interface SignUpErrors {
-//   firstName?: string;
-//   lastName?: string;
-//   email?: string;
-//   password?: string;
-//   confirmPassword?: string;
-//   terms?: string;
-// }
+
 
 let firstNameInput = document.getElementById("firstName") as HTMLInputElement;
 let lastNameInput = document.getElementById("lastName") as HTMLInputElement;
@@ -123,6 +108,10 @@ passwordInput.addEventListener("input", () => {
     passwordInput.value,
   );
 });
+
+
+
+
 cpasswordInput.addEventListener("input", () => {
   fiError.textContent = validateConfirmPassword(
     cpasswordInput.value,
@@ -130,61 +119,6 @@ cpasswordInput.addEventListener("input", () => {
   );
 });
 
-// function validateSignup(data: SignUp): boolean {
-
-//   let isValid: boolean = true;
-
-//   if (data.firstName.trim() === "") {
-//     firstNameError.textContent = "Field is Required";
-//     isValid = false;
-//   } else if (!/^[A-Z][a-z]*$/.test(data.firstName.trim())) {
-//     firstNameError.textContent = "Enter a Valid Name";
-//     isValid = false;
-//   } else {
-//     firstNameError.textContent = "";
-//   }
-
-//   if (data.lastName.trim() === "") {
-//     // lastNameError.textContent = "Field is Required";
-//     isValid = false;
-//   } else if (!/^[A-Z][a-z]*$/.test(data.lastName.trim())) {
-//     lastNameError.textContent = "Enter a Valid Name";
-//     isValid = false;
-//   } else {
-//     lastNameError.textContent = "";
-//   }
-
-//   if (data.email.trim() === "") {
-//     signupemailError.textContent = "Field is Required";
-//     isValid = false;
-//   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
-//     signupemailError.textContent = "Enter a Valid Email";
-//     isValid = false;
-//   } else {
-//     signupemailError.textContent = "";
-//   }
-
-//   if (data.password.trim() === "") {
-//     passwordError.textContent = "Field is Required";
-//     isValid = false;
-//   } else if (data.password.length < 8) {
-//     passwordError.textContent = "At least 8 characters";
-//     isValid = false;
-//   } else {
-//     passwordError.textContent = "";
-//   }
-
-//   if (data.confirmPassword.trim() === "") {
-//     fiError.textContent = "Field is Required";
-//     isValid = false;
-//   } else if (data.confirmPassword !== data.password) {
-//     fiError.textContent = "Incorrect Password";
-//     isValid = false;
-//   } else {
-//     fiError.textContent = "";
-//   }
-//   return isValid;
-// }
 
 interface SignUp {
   fullName: string;

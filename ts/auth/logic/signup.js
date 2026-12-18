@@ -36,8 +36,9 @@ submitBtn.addEventListener('click', (e) => {
     if (checker) {
         pushOnArrayOfUsers(user);
         localStorage.setItem("user", JSON.stringify(user));
+        window.location.replace('./welcome.html');
     }
     else {
-        alert('مش محمد ');
+        alert('Tasnem');
     }
 });

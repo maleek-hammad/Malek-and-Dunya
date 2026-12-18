@@ -14,17 +14,13 @@ function checkUserExist(user) {
     }
     return true;
 }
-// function logicOFLogin() {
-//     let user = getLoginInputs()
-//     checkUserExist(user)
-// }
 submitBtn.addEventListener('click', (e) => {
     e.preventDefault();
     let user = getLoginInputs();
     if (checkUserExist(user)) {
         alert('login sucess');
         localStorage.setItem("currentuser", JSON.stringify(arrOfUsers[0]));
-        window.location.href = "/html/welcome.html";
+        window.location.replace("./welcome.html");
     }
     else {
         alert('login failed');

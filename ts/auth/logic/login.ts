@@ -24,14 +24,7 @@ function checkUserExist(user:Login):boolean {
             return false;
     }
     return true;
-
 }
-
-// function logicOFLogin() {
-//     let user = getLoginInputs()
-//     checkUserExist(user)
-
-// }
 
 submitBtn.addEventListener('click',(e)=>{
     e.preventDefault()
@@ -39,8 +32,12 @@ submitBtn.addEventListener('click',(e)=>{
     if (checkUserExist(user)) {
         alert('login sucess')
         localStorage.setItem("currentuser", JSON.stringify(arrOfUsers[0]));
-        window.location.href="/html/welcome.html"
+        window.location.replace("./welcome.html");
     }
     else{
     alert('login failed')}    
 })
+
+
+
+

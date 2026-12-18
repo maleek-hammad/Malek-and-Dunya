@@ -6,20 +6,6 @@ import { validateSignup } from "../../validation/auth.validation.js";
   password: string;
   confirmPassword: string;
 }
-// export const arrOfUsers:SignUp[] = [
-// {
-    
-//     fullName: "Malek Hammad",
-//     email: "malek@gmail.com",
-//     password: "Malek2004",
-// },
-// {
-    
-//     fullName: "Donia Mahmoud",
-//     email: "donia@gmail.com",
-//     password: "Donia1234",
-// },
-// ];
 
 let firstNameInput = document.getElementById("firstName") as HTMLInputElement;
 let lastNameInput = document.getElementById("lastName") as HTMLInputElement;
@@ -32,7 +18,6 @@ let cpasswordInput = document.getElementById(
 let submitBtn = document.getElementById("btn-primary") as HTMLInputElement;
 function pushOnArrayOfUsers(user:SignUp):void {
     arrOfUsers.push(user)
-
 }
 
 
@@ -47,14 +32,17 @@ function getInputs():SignUp {
 
 submitBtn.addEventListener('click',(e)=>{
     e.preventDefault()
+
     let user = getInputs()
     let checker:boolean = validateSignup(user)
     if (checker) {
         pushOnArrayOfUsers(user);
-        localStorage.setItem("user",JSON.stringify(user))                
+        localStorage.setItem("user",JSON.stringify(user))   
+        window.location.replace('./welcome.html')
     }else{
-        alert('مش محمد ')
+        alert('Tasnem')
     }
 
 
 })
+
