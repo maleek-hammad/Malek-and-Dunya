@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Exam Result | EXAMLY</title>
+
+    <link rel="stylesheet" href="/Css/pages/result.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <a href="#" class="logo">
+            EXAM<span>LY</span>
+        </a>
+
+        <div class="nav-user">
+
+            <span id="studentNameNav">Ahmed Mohamed</span>
+
+            <div class="avatar" id="studentAvatar">AM</div>
+
+            <a href="#" class="logout-btn">Logout</a>
+
+        </div>
+
+    </nav>
+
+
+    <main class="container">
+
+        <!-- Hero -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="hero-subtitle">
+                    Your exam result is ready
+                </p>
+
+                <h1 id="studentName">
+                    Ahmed Mohamed
+                </h1>
+
+                <p class="exam-title" id="examName">
+                    Final Exam — Web Development
+                </p>
+
+                <div class="exam-tags">
+
+                    <span id="subjectTag">Web Development</span>
+
+                    <span id="questionsTag">50 questions</span>
+
+                    <span id="durationTag">60 minutes</span>
+
+                </div>
+
+                <p class="crack-instruction">
+
+                    <span class="instruction-dot"></span>
+
+                    Click the nutcracker to crack the nut and reveal your score
+
+                </p>
+
+            </div>
+
+
+            <!-- Nutcracker Stage -->
+
+            <div class="stage-wrap">
+
+                <button
+                    class="stage"
+                    id="stage"
+                    type="button"
+                    aria-label="Crack the nut">
+
+                    <div class="floor"></div>
+
+                    <div class="kernel" id="kernel"></div>
+
+                    <div class="ring" id="ring"></div>
+
+                    <div class="nut" id="nut"></div>
+
+                    <svg
+                        class="crackline"
+                        id="crack"
+                        viewBox="0 0 84 92">
+
+                        <path
+                            pathLength="1"
+                            d="M41 3 L47 18 L36 31 L48 46 L37 61 L46 75 L41 90"/>
+
+                        <path
+                            pathLength="1"
+                            d="M36 31 L22 38 L14 52 M48 46 L63 52 L70 66 M37 61 L27 72"/>
+
+                    </svg>
+
+
+                    <!-- Wooden Nutcracker -->
+
+                    <svg
+                        class="cracker"
+                        viewBox="0 0 460 360"
+                        aria-hidden="true">
+
+                        <defs>
+
+                            <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+
+                                <stop offset="0" stop-color="#dc9a5c"/>
+
+                                <stop offset=".5" stop-color="#b3733a"/>
+
+                                <stop offset="1" stop-color="#85501f"/>
+
+                            </linearGradient>
+
+                            <radialGradient id="metal" cx=".35" cy=".3" r=".8">
+
+                                <stop offset="0" stop-color="#f4f7fa"/>
+
+                                <stop offset="1" stop-color="#7d8a96"/>
+
+                            </radialGradient>
+
+                        </defs>
+
+
+                        <g id="armBottom">
+
+                            <rect
+                                x="120"
+                                y="180"
+                                width="250"
+                                height="24"
+                                rx="12"
+                                fill="url(#wood)"/>
+
+                            <path
+                                d="M128 186v12 M140 186v12 M152 186v12 M164 186v12"
+                                stroke="#6b3d16"
+                                stroke-opacity=".45"
+                                stroke-width="2"
+                                stroke-linecap="round"/>
+
+                        </g>
+
+
+                        <g id="armTop">
+
+                            <rect
+                                x="120"
+                                y="156"
+                                width="250"
+                                height="24"
+                                rx="12"
+                                fill="url(#wood)"/>
+
+                            <path
+                                d="M128 162v12 M140 162v12 M152 162v12 M164 162v12"
+                                stroke="#6b3d16"
+                                stroke-opacity=".45"
+                                stroke-width="2"
+                                stroke-linecap="round"/>
+
+                        </g>
+
+
+                        <circle
+                            cx="366"
+                            cy="180"
+                            r="15"
+                            fill="url(#metal)"
+                            stroke="#5b6772"/>
+
+                        <circle
+                            cx="366"
+                            cy="180"
+                            r="4.5"
+                            fill="#4c5863"/>
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Dashboard -->
+
+        <div class="dashboard-content locked" id="dashboard">
+
+
+            <!-- Statistics -->
+
+            <section class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span>Final score</span>
+
+                        <span class="stat-icon">☆</span>
+
+                    </div>
+
+                    <h2>
+                        <span id="finalScore">42</span>
+                        <small id="scoreTotal">/ 50</small>
+                    </h2>
+
+                    <p class="green-text" id="scoreDifference">
+                        Great performance!
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span>Class rank</span>
+
+                        <span class="stat-icon">▥</span>
+
+                    </div>
+
+                    <h2>
+                        #<span id="classRank">7</span>
+                        <small>of 120</small>
+                    </h2>
+
+                    <p class="green-text">
+                        Top 6% of the class
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span>Accuracy</span>
+
+                        <span class="stat-icon">◎</span>
+
+                    </div>
+
+                    <h2>
+                        <span id="accuracy">88</span><small>%</small>
+                    </h2>
+
+                    <p class="muted-text" id="accuracyDetails">
+                        42 correct of 48 answered
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span>Time spent</span>
+
+                        <span class="stat-icon">◷</span>
+
+                    </div>
+
+                    <h2>
+                        <span id="timeSpent">48</span><small> min</small>
+                    </h2>
+
+                    <p class="muted-text" id="timeRemaining">
+                        12 min left of 60
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Charts -->
+
+            <section class="charts-grid">
+
+
+                <!-- Score Distribution -->
+
+                <div class="chart-card">
+
+                    <div class="chart-heading">
+
+                        <div>
+
+                            <h3>Score distribution</h3>
+
+                            <p>
+                                How your score compares with the whole class
+                            </p>
+
+                        </div>
+
+                        <div class="chart-legend">
+
+                            <span>
+                                <i class="blue-dot"></i>
+                                You
+                            </span>
+
+                            <span>
+                                <i class="light-dot"></i>
+                                Students
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <svg
+                        class="distribution-chart"
+                        viewBox="0 0 600 260"
+                        role="img"
+                        aria-label="Score distribution chart">
+
+                        <g class="grid-lines">
+
+                            <line x1="45" y1="25" x2="585" y2="25"/>
+
+                            <line x1="45" y1="75" x2="585" y2="75"/>
+
+                            <line x1="45" y1="125" x2="585" y2="125"/>
+
+                            <line x1="45" y1="175" x2="585" y2="175"/>
+
+                            <line x1="45" y1="225" x2="585" y2="225"/>
+
+                        </g>
+
+
+                        <g class="axis-labels">
+
+                            <text x="12" y="229">0</text>
+
+                            <text x="8" y="179">7.5</text>
+
+                            <text x="8" y="129">15</text>
+
+                            <text x="8" y="79">22.5</text>
+
+                            <text x="8" y="29">30</text>
+
+                        </g>
+
+
+                        <g class="bars">
+
+                            <rect x="55" y="219" width="43" height="6"/>
+
+                            <rect x="110" y="213" width="43" height="12"/>
+
+                            <rect x="165" y="200" width="43" height="25"/>
+
+                            <rect x="220" y="175" width="43" height="50"/>
+
+                            <rect x="275" y="142" width="43" height="83"/>
+
+                            <rect x="330" y="90" width="43" height="135"/>
+
+                            <rect x="385" y="25" width="43" height="200"/>
+
+                            <rect x="440" y="65" width="43" height="160"/>
+
+                            <rect class="your-bar" x="495" y="115" width="43" height="110"/>
+
+                            <rect x="550" y="200" width="43" height="25"/>
+
+                        </g>
+
+
+                        <text class="you-label" x="506" y="106">
+                            You
+                        </text>
+
+
+                        <g class="axis-labels">
+
+                            <text x="75" y="244">0</text>
+
+                            <text x="130" y="244">10</text>
+
+                            <text x="185" y="244">20</text>
+
+                            <text x="240" y="244">30</text>
+
+                            <text x="295" y="244">40</text>
+
+                            <text x="350" y="244">50</text>
+
+                            <text x="405" y="244">60</text>
+
+                            <text x="460" y="244">70</text>
+
+                            <text x="515" y="244">80</text>
+
+                            <text x="570" y="244">90</text>
+
+                        </g>
+
+                    </svg>
+
+                </div>
+
+
+                <!-- Skills Overview -->
+
+                <div class="chart-card">
+
+                    <div class="chart-heading">
+
+                        <div>
+
+                            <h3>Skills overview</h3>
+
+                            <p>
+                                Your accuracy per topic vs class average
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <svg
+                        class="radar-chart"
+                        viewBox="0 0 400 320"
+                        role="img"
+                        aria-label="Skills radar chart">
+
+                        <g class="radar-grid">
+
+                            <polygon points="200,55 315,125 270,245 130,245 85,125"/>
+
+                            <polygon points="200,85 287,138 253,225 147,225 113,138"/>
+
+                            <polygon points="200,115 258,150 236,205 164,205 142,150"/>
+
+                        </g>
+
+
+                        <g class="radar-lines">
+
+                            <line x1="200" y1="55" x2="200" y2="160"/>
+
+                            <line x1="315" y1="125" x2="200" y2="160"/>
+
+                            <line x1="270" y1="245" x2="200" y2="160"/>
+
+                            <line x1="130" y1="245" x2="200" y2="160"/>
+
+                            <line x1="85" y1="125" x2="200" y2="160"/>
+
+                        </g>
+
+
+                        <polygon
+                            class="average-polygon"
+                            points="200,75 280,130 250,225 150,225 120,130"/>
+
+
+                        <polygon
+                            class="student-polygon"
+                            points="200,65 295,125 270,235 130,235 105,125"/>
+
+
+                        <g class="radar-points">
+
+                            <circle cx="200" cy="65" r="5"/>
+
+                            <circle cx="295" cy="125" r="5"/>
+
+                            <circle cx="270" cy="235" r="5"/>
+
+                            <circle cx="130" cy="235" r="5"/>
+
+                            <circle cx="105" cy="125" r="5"/>
+
+                        </g>
+
+
+                        <g class="radar-labels">
+
+                            <text x="200" y="32" text-anchor="middle">
+                                HTML &amp; CSS
+                            </text>
+
+                            <text x="326" y="125">
+                                JavaScript
+                            </text>
+
+                            <text x="270" y="265">
+                                TypeScript
+                            </text>
+
+                            <text x="130" y="265">
+                                React
+                            </text>
+
+                            <text x="10" y="125">
+                                Git &amp; Deploy
+                            </text>
+
+                        </g>
+
+                    </svg>
+
+
+                    <div class="radar-legend">
+
+                        <span>
+                            <i class="blue-dot"></i>
+                            You
+                        </span>
+
+                        <span>
+                            <i class="yellow-dot"></i>
+                            Class avg
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Extra exam details -->
+
+            <section class="details-grid">
+
+                <div class="chart-card">
+
+                    <h3>Answer summary</h3>
+
+                    <div class="answer-row">
+
+                        <span>Correct answers</span>
+
+                        <strong id="correctAnswers">42</strong>
+
+                    </div>
+
+                    <div class="answer-row">
+
+                        <span>Wrong answers</span>
+
+                        <strong id="wrongAnswers">6</strong>
+
+                    </div>
+
+                    <div class="answer-row">
+
+                        <span>Unanswered</span>
+
+                        <strong id="unanswered">2</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="chart-card">
+
+                    <h3>Exam performance</h3>
+
+                    <div class="progress-track">
+
+                        <div class="progress-fill" id="scoreProgress"></div>
+
+                    </div>
+
+                    <p class="muted-text">
+                        Your overall exam performance
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <footer>
+            © 2026 EXAMLY. All rights reserved.
+        </footer>
+
+    </main>
+
+
+    <!-- Result Popup -->
+
+    <div class="popup-overlay" id="resultPopup">
+
+        <div class="result-popup">
+
+            <button class="close-popup" id="closePopup">
+                &times;
+            </button>
+
+            <div class="popup-emoji" id="popupEmoji">
+                🏆
+            </div>
+
+            <span>YOUR EXAM RESULT</span>
+
+            <h2 id="popupMessage">
+                Congratulations!
+            </h2>
+
+            <div class="popup-score">
+
+                <strong id="popupScore">42</strong>
+
+                <span id="popupTotal">/ 50</span>
+
+            </div>
+
+            <h3 id="popupPercentage">84%</h3>
+
+            <p id="popupDescription">
+                Amazing work! You passed the exam.
+            </p>
+
+            <button class="popup-btn" id="viewResult">
+                View My Statistics
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script type="module" src="/ts/pages/result.js"></script>
+
+</body>
+
+</html>
