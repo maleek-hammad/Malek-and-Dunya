@@ -20,6 +20,7 @@ function checkEmailExist(input) {
     });
     return foundUser;
 }
+const authContainer = document.getElementById("authContainer");
 submitBtn.addEventListener('click', (e) => {
     e.preventDefault();
     let user = getInputs();
@@ -31,10 +32,10 @@ submitBtn.addEventListener('click', (e) => {
     else {
         if (checker) {
             addUser(user);
-            window.location.replace('./welcome.html');
+            authContainer?.classList.remove("signup-mode");
         }
         else {
-            alert('Tasnem');
+            // alert('Tasnem')
         }
     }
 });

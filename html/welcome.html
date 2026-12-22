@@ -205,6 +205,41 @@
       </main>
     </section>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <section class="exam-page" hidden="" id="examPage">
       <header class="exam-timer" id="examTimer">
         <div class="exam-topbar">
@@ -230,13 +265,14 @@
         <div class="timer-row">
           <div class="timer-label">
             <span>TIME REMAINING</span>
-            <strong class="timer-time" id="timeText">2:00</strong>
+            <strong class="timer-time" id="timeText">20:00</strong>
           </div>
           <div class="scene">
-            <div class="track">
+            <div class="track" id="track">
               <div class="fill" id="fill"></div>
               <div class="reaper" id="reaper">
                 <svg
+                id="reaper-svg"
                   class="reaper-svg"
                   viewbox="0 0 80 100"
                   xmlns="http://www.w3.org/2000/svg"
@@ -348,7 +384,7 @@
                 <span class="heading-kicker">EXAM OVERVIEW</span>
                 <h3>Question navigator</h3>
               </div>
-              <span class="question-total" id="navigatorTotal">20 Q</span>
+              <span class="question-total" id="navigatorTotal">10 Q</span>
             </div>
             <div class="question-nums" id="questionNums">
               <button class="question-num active" data-question="1" type="button">1</button>
@@ -361,16 +397,6 @@
               <button class="question-num" data-question="8" type="button">8</button>
               <button class="question-num" data-question="9" type="button">9</button>
               <button class="question-num" data-question="10" type="button">10</button>
-              <button class="question-num" data-question="11" type="button">11</button>
-              <button class="question-num" data-question="12" type="button">12</button>
-              <button class="question-num" data-question="13" type="button">13</button>
-              <button class="question-num" data-question="14" type="button">14</button>
-              <button class="question-num" data-question="15" type="button">15</button>
-              <button class="question-num" data-question="16" type="button">16</button>
-              <button class="question-num" data-question="17" type="button">17</button>
-              <button class="question-num" data-question="18" type="button">18</button>
-              <button class="question-num" data-question="19" type="button">19</button>
-              <button class="question-num" data-question="20" type="button">20</button>
             </div>
             <div class="question-info">
               <span class="legend answered">Answered</span>
@@ -402,7 +428,7 @@
               <div class="question-count">
                 <span>QUESTION</span>
                 <strong id="currentNum">1</strong>
-                <small>OF <b id="totalNum">20</b></small>
+                <small>OF <b id="totalNum">10</b></small>
               </div>
               <div class="question-progress-wrap">
                 <div class="progress-copy">
@@ -418,55 +444,64 @@
                 </div>
               </div>
             </div>
-            <div class="question-content">
-              <div class="question-type">
-                <span></span> MULTIPLE CHOICE QUESTION
-              </div>
-              <h2 id="questionText">
-                Which of the following is used to create responsive web design?
-              </h2>
-              <p class="question-instruction">
-                Select one correct answer from the options below.
-              </p>
-              <div class="answers" id="answers">
-                <label class="answer">
-                  <input name="answer" type="radio" value="A" />
-                  <span class="answer-letter">A</span>
-                  <span class="answer-text">CSS Media Queries</span>
-                  <span class="answer-check">✓</span>
-                </label>
-                <label class="answer">
-                  <input name="answer" type="radio" value="B" />
-                  <span class="answer-letter">B</span>
-                  <span class="answer-text">JavaScript Functions</span>
-                  <span class="answer-check">✓</span>
-                </label>
-                <label class="answer">
-                  <input name="answer" type="radio" value="C" />
-                  <span class="answer-letter">C</span>
-                  <span class="answer-text">HTML Tables</span>
-                  <span class="answer-check">✓</span>
-                </label>
-                <label class="answer">
-                  <input name="answer" type="radio" value="D" />
-                  <span class="answer-letter">D</span>
-                  <span class="answer-text">PHP Variables</span>
-                  <span class="answer-check">✓</span>
-                </label>
-              </div>
-            </div>
-            <div class="question-actions">
-              <button class="btn btn-outline" id="prevQuestion" type="button">
-                ← Previous
-              </button>
-              <button class="btn btn-mark" id="markBtn" type="button">
-                ⚑ <span>Mark for review</span>
-              </button>
-              <button class="btn btn-primary" id="nextQuestion" type="button">
-                Next question <span>→</span>
-              </button>
-            </div>
-          </div>
+
+
+            
+
+
+
+
+
+
+
+
+
+<div class="question-content">
+    <div class="question-type">
+        <span id="question-fill"></span>
+    </div>
+
+    <h2 id="questionText"></h2>
+
+    <p class="question-instruction">
+        Select one correct answer from the options below.
+    </p>
+    <!-- JavaScript will generate the answers here -->
+    <div class="answers" id="answers"></div>
+</div>
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+<div class="question-actions">
+    <button class="btn btn-outline" id="prevQuestion" type="button">
+        ← Previous
+    </button>
+
+    <button class="btn btn-mark" id="markBtn" type="button">
+        ⚑ <span>Mark for review</span>
+    </button>
+
+    <button class="btn btn-primary" id="nextQuestion" type="button">
+        Next question <span>→</span>
+    </button>
+</div>
+
+      <div class="sub-btn">
+        <button class="btn btn-submit" id="submitBtn" type="button">
+          Submit exam <span>→</span>
+        </button>
+      </div>
         </section>
         <aside class="right-side" id="rightSide">
           <section class="card camera-box" id="cameraBox">
@@ -477,7 +512,7 @@
               </div>
               <span class="camera-state" id="cameraState"><i></i> Pending</span>
             </div>
-            <div class="camera-wrap">
+            <div class="camera-wrap" id="camera-wrap">
               <video
                 autoplay=""
                 id="cameraVideo"
@@ -485,9 +520,9 @@
                 playsinline=""
               ></video>
               <div class="camera-placeholder" id="cameraPlaceholder">
-                <span>◉</span>
-                <strong>Camera preview</strong>
-                <small>Waiting for camera permission</small>
+                <!-- <span>◉</span> -->
+                <!-- <strong>Camera preview</strong> -->
+                <!-- <small>Waiting for camera permission</small> -->
               </div>
               <div class="face-frame"></div>
               <span class="camera-live"><i></i> LIVE</span>
@@ -504,9 +539,11 @@
               id="calcBtn"
               type="button"
             >
-              <span class="calc-icon">▦</span>
+              <!-- <span class="calc-icon">▦</span>
               <span>Calculator</span>
-              <span class="chev">⌃</span>
+               -->
+                            <span class="chev">⌃</span>
+
             </button>
             <div class="calc-box" id="calcBox">
               <div class="calc-display">
@@ -532,21 +569,13 @@
                 <button class="calc-equals" data-calc="equals" type="button">=</button>
                 <button class="calc-zero" data-calc="digit" data-value="0" type="button">0</button>
                 <button data-calc="decimal" type="button">.</button>
-                <button data-calc="sign" type="button">±</button>
               </div>
             </div>
           </section>
-        </aside>
-      </main>
-      <footer class="bottom-bar" id="bottomBar">
-        <div class="footer-progress">
-          <span class="footer-dot"></span>
-          <span>Keep going — you're doing great.</span>
         </div>
-        <button class="btn btn-submit" id="submitBtn" type="button">
-          Submit exam <span>→</span>
-        </button>
-      </footer>
+      </aside>
+
+      </main>
 
       <!-- Lock overlay (fullscreen / tab-switch warning) -->
       <div class="lock-overlay" id="lockOverlay" hidden>
@@ -560,6 +589,8 @@
         </div>
       </div>
     </section>
+    <script src="../ts/pages/landing.js"></script>
+    <script src="/ts/pages/animation/welcome.animation.js" type="module"></script>
     <script src="/ts/pages/welcome.js" type="module"></script>
   </body>
 </html>

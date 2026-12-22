@@ -32,11 +32,12 @@ function checkEmailExist(input: SignUp):SignUp|undefined {
         });
     return foundUser
 }
+const authContainer = document.getElementById("authContainer");
 
 
 submitBtn.addEventListener('click',(e)=>{
     e.preventDefault()
-
+    
     let user = getInputs()
     let checker:boolean = validateSignup(user)
     let emailBoolean = checkEmailExist(user);
@@ -44,13 +45,14 @@ submitBtn.addEventListener('click',(e)=>{
         alert('email exist')
     }
     else{
-
+        
         if (checker) {
             addUser(user);
             
-            window.location.replace('./welcome.html')
+            authContainer?.classList.remove("signup-mode");
+          
         }else{
-            alert('Tasnem')
+            // alert('Tasnem')
         }
     }
 

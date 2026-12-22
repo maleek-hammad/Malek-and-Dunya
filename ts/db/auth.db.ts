@@ -5,9 +5,9 @@ export interface SignUp {
   confirmPassword?: string;
 }
 
-export let arrOfUsers: SignUp[] = JSON.parse(
-  localStorage.getItem("users") || "[]",
-);
+  export let arrOfUsers: SignUp[] = JSON.parse(
+    localStorage.getItem("users") || "[]",
+  );
 
 export function saveUsers(): void {
   localStorage.setItem("users", JSON.stringify(arrOfUsers));

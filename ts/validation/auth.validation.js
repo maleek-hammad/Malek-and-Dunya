@@ -103,14 +103,25 @@ export function validateSignup(user) {
         }
     }
     // Email
-    if (user.email.trim() === "") {
+    // Email Validation
+    const email = user.email.trim();
+    if (email === "") {
         signupemailError.textContent = "Email is required";
         isValid = false;
     }
+    else if (email.includes(" ")) {
+        signupemailError.textContent = "Email cannot contain spaces";
+        isValid = false;
+    }
     else {
-        signupemailError.textContent = validateEmail(user.email);
-        if (signupemailError.textContent !== "")
+        const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        if (!emailPattern.test(email)) {
+            signupemailError.textContent = "Please enter a valid email address";
             isValid = false;
+        }
+        else {
+            signupemailError.textContent = "";
+        }
     }
     // Password
     if (user.password === "") {
@@ -136,7 +147,7 @@ export function validateSignup(user) {
         email: user.email,
         password: user.password,
         confirmPassword: user.confirmPassword,
-        isValid
+        isValid,
     });
     return isValid;
 }

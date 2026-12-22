@@ -149,15 +149,25 @@ export function validateSignup(user: SignUp): boolean {
   }
 
   // Email
-  if (user.email.trim() === "") {
+  // Email Validation
+  const email = user.email.trim();
+
+  if (email === "") {
     signupemailError.textContent = "Email is required";
     isValid = false;
+  } else if (email.includes(" ")) {
+    signupemailError.textContent = "Email cannot contain spaces";
+    isValid = false;
   } else {
-    signupemailError.textContent = validateEmail(user.email);
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-    if (signupemailError.textContent !== "") isValid = false;
+    if (!emailPattern.test(email)) {
+      signupemailError.textContent = "Please enter a valid email address";
+      isValid = false;
+    } else {
+      signupemailError.textContent = "";
+    }
   }
-
   // Password
   if (user.password === "") {
     passwordError.textContent = "Password is required";
@@ -180,12 +190,12 @@ export function validateSignup(user: SignUp): boolean {
 
     // if (fiError.textContent !== "") isValid = false;
   }
-console.log({
-  fullName: user.fullName,
-  email: user.email,
-  password: user.password,
-  confirmPassword: user.confirmPassword,
-  isValid
-});
+  console.log({
+    fullName: user.fullName,
+    email: user.email,
+    password: user.password,
+    confirmPassword: user.confirmPassword,
+    isValid,
+  });
   return isValid;
 }
