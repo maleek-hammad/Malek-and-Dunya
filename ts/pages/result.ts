@@ -270,9 +270,7 @@ function kernelSVG(): string {
   `;
 }
 
-/* =====================================================
-   10. NUTCRACKER ARMS
-===================================================== */
+
 
 const hingeX = 366;
 const hingeY = 180;
@@ -381,9 +379,7 @@ function makePieces(): Piece[] {
   return pieces;
 }
 
-/* =====================================================
-   12. CREATE FLYING FRAGMENTS
-===================================================== */
+
 
 function createFragments(stage: HTMLElement): Fragment[] {
   const fragments: Fragment[] = [];
@@ -432,9 +428,6 @@ function createFragments(stage: HTMLElement): Fragment[] {
   return fragments;
 }
 
-/* =====================================================
-   13. CREATE DUST PARTICLES
-===================================================== */
 
 function createDust(stage: HTMLElement): Dust[] {
   const particles: Dust[] = [];
@@ -469,9 +462,7 @@ function createDust(stage: HTMLElement): Dust[] {
   return particles;
 }
 
-/* =====================================================
-   14. FRAGMENT PHYSICS
-===================================================== */
+
 
 function burst(stage: HTMLElement): void {
   const fragments = createFragments(stage);

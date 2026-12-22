@@ -46,11 +46,10 @@ submitBtn.addEventListener('click',(e)=>{
     }
     else{
         
-        if (checker) {
-            addUser(user);
-            
-            authContainer?.classList.remove("signup-mode");
-          
+if (checker) {
+    addUser(user);
+    authContainer?.classList.remove("signup-mode");
+
         }else{
             // alert('Tasnem')
         }
