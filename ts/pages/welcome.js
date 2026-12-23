@@ -8,16 +8,16 @@ let timerText = document.getElementById("timeText");
 let studentName = document.getElementById("studentName");
 let reaper = document.getElementById("reaper");
 let fill = document.getElementById("fill");
+// let quesType = document.getElementById("question-type") as HTMLElement;
+let nextQuestion = document.getElementById("nextQuestion");
+let prevQuestion = document.getElementById("prevQuestion");
+let currentNum = document.getElementById("currentNum");
 let quesText = document.getElementById("questionText");
-let quesType = document.getElementById("question-type");
+// let quesNum = document.getElementById("question-fill") as HTMLElement;
+// console.log(quesNum);
 let quesAnswers = document.getElementById("answers");
-let questionCopy = [...questions];
-for (let i = questionCopy.length - 1; i > 0; i--) {
-    let j = Math.floor(Math.random() * (i + 1));
-    let temp = questionCopy[i];
-    questionCopy[i] = questionCopy[j];
-    questionCopy[j] = temp;
-}
+let progressFill = document.getElementById("progressFill");
+let progressPercent = document.getElementById("progressPercent");
 async function fullScreen() {
     if (!document.fullscreenElement) {
         await document.documentElement.requestFullscreen();
@@ -73,3 +73,59 @@ joinButton.addEventListener("click", async (e) => {
 // dynamic name 
 studentName.innerText = JSON.parse(sessionStorage.getItem("currentUser") || "[]").fullName;
 // logic of question 
+let indexQues = 0;
+let questionCopy = [...questions];
+function updateButtons() {
+    prevQuestion.classList.toggle("btn-disabled", indexQues === 0);
+    nextQuestion.classList.toggle("btn-disabled", indexQues === questionCopy.length - 1);
+}
+function displayProgress(index) {
+    let quesProgressPer = index / 10 * 100;
+    progressPercent.innerText = `${Math.floor(quesProgressPer)}%`;
+    progressFill.style.width = `${quesProgressPer}%`;
+}
+function questionsDisplay() {
+    for (let i = questionCopy.length - 1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+        let temp = questionCopy[i];
+        questionCopy[i] = questionCopy[j];
+        questionCopy[j] = temp;
+    }
+    currentNum.innerText = `${indexQues + 1}`;
+    quesText.innerText = questionCopy[indexQues].ques;
+    displayAnswers(questionCopy[indexQues].answers, indexQues);
+    displayProgress(indexQues + 1);
+    nextQuestion.addEventListener('click', () => {
+        indexQues++;
+        currentNum.innerText = `${indexQues + 1}`;
+        quesText.innerText = questionCopy[indexQues].ques;
+        displayAnswers(questionCopy[indexQues].answers, indexQues);
+        displayProgress(indexQues + 1);
+        updateButtons();
+    });
+    prevQuestion.addEventListener('click', () => {
+        if (indexQues > 0) {
+            indexQues--;
+            currentNum.innerText = `${indexQues + 1}`;
+            quesText.innerText = questionCopy[indexQues].ques;
+            displayAnswers(questionCopy[indexQues].answers, indexQues);
+            displayProgress(indexQues + 1);
+            updateButtons();
+        }
+    });
+}
+questionsDisplay();
+// answer
+function displayAnswers(arr, numOfQuestion) {
+    quesAnswers.innerText = "";
+    arr.forEach((ans, index) => {
+        let label = document.createElement("label");
+        let input = document.createElement("input");
+        input.setAttribute("type", "radio");
+        input.setAttribute("value", `${index}`);
+        input.setAttribute("name", `ques${numOfQuestion}`);
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(ans));
+        quesAnswers.appendChild(label);
+    });
+}
