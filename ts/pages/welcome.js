@@ -8,13 +8,10 @@ let timerText = document.getElementById("timeText");
 let studentName = document.getElementById("studentName");
 let reaper = document.getElementById("reaper");
 let fill = document.getElementById("fill");
-// let quesType = document.getElementById("question-type") as HTMLElement;
 let nextQuestion = document.getElementById("nextQuestion");
 let prevQuestion = document.getElementById("prevQuestion");
 let currentNum = document.getElementById("currentNum");
 let quesText = document.getElementById("questionText");
-// let quesNum = document.getElementById("question-fill") as HTMLElement;
-// console.log(quesNum);
 let quesAnswers = document.getElementById("answers");
 let progressFill = document.getElementById("progressFill");
 let progressPercent = document.getElementById("progressPercent");
@@ -22,6 +19,10 @@ let answeredCount = document.getElementById("answeredCount");
 let answeredProgress = document.getElementById("answeredProgress");
 let navigatorButtons = document.querySelectorAll(".question-num");
 let markBtn = document.getElementById("markBtn");
+let questionNums = document.querySelectorAll(".question-num");
+// =========================
+// FULLSCREEN & CAMERA
+// =========================
 async function fullScreen() {
     if (!document.fullscreenElement) {
         await document.documentElement.requestFullscreen();
@@ -35,9 +36,44 @@ async function permisionCamera() {
     return stream;
 }
 async function openCamera() {
-    const permision = await permisionCamera();
-    cameraVideo.srcObject = permision;
+    const permission = await permisionCamera();
+    cameraVideo.srcObject = permission;
 }
+// =========================
+// handel غsh
+// =========================
+function handelغsh() {
+    window.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+    });
+    window.addEventListener("keydown", (e) => {
+        const key = e.key.toLowerCase();
+        // Ctrl shortcuts
+        if (e.ctrlKey && ["c", "v", "x", "a", "u", "s", "p"].includes(key)) {
+            e.preventDefault();
+        }
+        // Ctrl + Shift shortcuts
+        if (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) {
+            e.preventDefault();
+        }
+        // F12 - Developer Tools
+        if (e.key === "F12") {
+            e.preventDefault();
+        }
+        // Alt + Left / Right navigation
+        if (e.altKey && ["arrowleft", "arrowright"].includes(key)) {
+            e.preventDefault();
+        }
+        // Alt + Left / Right navigation
+        if (e.altKey && e.key === "ab") {
+            e.preventDefault();
+        }
+    });
+}
+handelغsh();
+// =========================
+// TIMER
+// =========================
 function formatTime(totalSeconds) {
     let min = Math.floor(totalSeconds / 60);
     let sec = totalSeconds % 60;
@@ -54,13 +90,15 @@ function logicTimer() {
         let progress = ((totalTime - timeToFormat) / totalTime) * 100;
         fill.style.width = `${progress}%`;
         reaper.style.left = `${progress}%`;
-        let string = formatTime(timeToFormat);
-        timerText.innerText = string;
-        if (timeToFormat == 0) {
+        timerText.innerText = formatTime(timeToFormat);
+        if (timeToFormat <= 0) {
             clearInterval(malek);
         }
     }, 1000);
 }
+// =========================
+// JOIN EXAM
+// =========================
 joinButton.addEventListener("click", async (e) => {
     e.preventDefault();
     try {
@@ -71,79 +109,103 @@ joinButton.addEventListener("click", async (e) => {
         logicTimer();
     }
     catch (error) {
-        console.log("Fullscreen Error:", error);
+        console.log("Fullscreen / Camera Error:", error);
     }
 });
-// dynamic name
-studentName.innerText = JSON.parse(sessionStorage.getItem("currentUser") || "[]").fullName;
-// logic of question
+// =========================
+// DYNAMIC STUDENT NAME
+// =========================
+const currentUser = JSON.parse(sessionStorage.getItem("currentUser") || "{}");
+studentName.innerText = currentUser.fullName || "Student";
+// =========================
+// QUESTIONS
+// =========================
 let indexQues = 0;
 let questionCopy = [...questions];
-// saved answers (question index => answer index)
-let selectedAnswers = [];
+// Shuffle questions once
+for (let i = questionCopy.length - 1; i > 0; i--) {
+    let j = Math.floor(Math.random() * (i + 1));
+    let temp = questionCopy[i];
+    questionCopy[i] = questionCopy[j];
+    questionCopy[j] = temp;
+}
+// Restore saved answers from sessionStorage
+let selectedAnswers = JSON.parse(sessionStorage.getItem("answers") || "{}");
+// =========================
+// UPDATE BUTTONS
+// =========================
 function updateButtons() {
     prevQuestion.classList.toggle("btn-disabled", indexQues === 0);
     nextQuestion.classList.toggle("btn-disabled", indexQues === questionCopy.length - 1);
 }
+// =========================
+// DISPLAY PROGRESS
+// =========================
 function displayProgress(index) {
-    let quesProgressPer = (index / 10) * 100;
+    let quesProgressPer = (index / questionCopy.length) * 100;
     progressPercent.innerText = `${Math.floor(quesProgressPer)}%`;
     progressFill.style.width = `${quesProgressPer}%`;
 }
-function questionsDisplay() {
-    for (let i = questionCopy.length - 1; i > 0; i--) {
-        let j = Math.floor(Math.random() * (i + 1));
-        let temp = questionCopy[i];
-        questionCopy[i] = questionCopy[j];
-        questionCopy[j] = temp;
-    }
+// =========================
+// DISPLAY CURRENT QUESTION
+// =========================
+function displayCurrentQuestion() {
+    let currentQuestion = questionCopy[indexQues];
     currentNum.innerText = `${indexQues + 1}`;
-    quesText.innerText = questionCopy[indexQues].ques;
-    displayAnswers(questionCopy[indexQues].answers, indexQues);
+    quesText.innerText = currentQuestion.ques;
+    displayAnswers(currentQuestion.answers, currentQuestion.number);
     displayProgress(indexQues + 1);
     updateButtons();
     navigatorNum();
+}
+// =========================
+// QUESTIONS NAVIGATION
+// =========================
+function questionsDisplay() {
+    // Display first question
+    displayCurrentQuestion();
+    // Next question
     nextQuestion.addEventListener("click", () => {
+        if (indexQues >= questionCopy.length - 1) {
+            return;
+        }
         if (questionCopy[indexQues].status === QuestionStatus.initial) {
             questionCopy[indexQues].status = QuestionStatus.NotAnswered;
         }
         indexQues++;
-        currentNum.innerText = `${indexQues + 1}`;
-        quesText.innerText = questionCopy[indexQues].ques;
-        displayAnswers(questionCopy[indexQues].answers, indexQues);
-        displayProgress(indexQues + 1);
-        updateButtons();
-        navigatorNum();
+        displayCurrentQuestion();
     });
+    // Previous question
     prevQuestion.addEventListener("click", () => {
-        if (indexQues > 0) {
-            if (questionCopy[indexQues].status === QuestionStatus.initial) {
-                questionCopy[indexQues].status = QuestionStatus.NotAnswered;
-            }
-            indexQues--;
-            currentNum.innerText = `${indexQues + 1}`;
-            quesText.innerText = questionCopy[indexQues].ques;
-            displayAnswers(questionCopy[indexQues].answers, indexQues);
-            displayProgress(indexQues + 1);
-            updateButtons();
-            navigatorNum();
+        if (indexQues <= 0) {
+            return;
         }
+        if (questionCopy[indexQues].status === QuestionStatus.initial) {
+            questionCopy[indexQues].status = QuestionStatus.NotAnswered;
+        }
+        indexQues--;
+        displayCurrentQuestion();
     });
 }
+// =========================
+// MARK QUESTION
+// =========================
 markBtn.addEventListener("click", () => {
-    if (questionCopy[indexQues].status == QuestionStatus.Marked) {
-        questionCopy[indexQues].status =
-            selectedAnswers[indexQues] === undefined
+    let currentQuestion = questionCopy[indexQues];
+    if (currentQuestion.status === QuestionStatus.Marked) {
+        currentQuestion.status =
+            selectedAnswers[currentQuestion.number] === undefined
                 ? QuestionStatus.initial
                 : QuestionStatus.Answered;
     }
     else {
-        questionCopy[indexQues].status = QuestionStatus.Marked;
+        currentQuestion.status = QuestionStatus.Marked;
     }
     navigatorNum();
 });
-questionsDisplay();
-// answer
+// =========================
+// DISPLAY ANSWERS
+// =========================
 function displayAnswers(arr, numOfQuestion) {
     quesAnswers.innerText = "";
     arr.forEach((ans, index) => {
@@ -152,20 +214,49 @@ function displayAnswers(arr, numOfQuestion) {
         input.setAttribute("type", "radio");
         input.setAttribute("value", `${index}`);
         input.setAttribute("name", `ques${numOfQuestion}`);
+        // Restore previously selected answer
         input.checked = selectedAnswers[numOfQuestion] === index;
         label.appendChild(input);
         label.appendChild(document.createTextNode(ans));
         quesAnswers.appendChild(label);
+        // Save answer when selected
         input.addEventListener("change", () => {
+            let currentQuestion = questionCopy[indexQues];
             selectedAnswers[numOfQuestion] = index;
-            if (questionCopy[numOfQuestion].status !== QuestionStatus.Marked) {
-                questionCopy[numOfQuestion].status = QuestionStatus.Answered;
+            // Save answers in sessionStorage
+            sessionStorage.setItem("answers", JSON.stringify(selectedAnswers));
+            // Update question status
+            if (currentQuestion.status !== QuestionStatus.Marked) {
+                currentQuestion.status = QuestionStatus.Answered;
             }
             navigatorNum();
         });
     });
 }
-//navigator
+// =========================
+// count point
+// =========================
+let points = 0;
+function countPoints(obj) {
+    points = 0;
+    Object.entries(obj).forEach(([questionNumber, answerIndex]) => {
+        let question = questionCopy.find((q) => q.number === Number(questionNumber));
+        if (question?.correctAnswer === answerIndex) {
+            points++;
+        }
+    });
+    return points;
+}
+// =========================
+// goto result
+// =========================
+function gotoHell() {
+    window.location.replace('./result');
+    let totalScore = countPoints(selectedAnswers);
+}
+// =========================
+// QUESTION NAVIGATOR
+// =========================
 function navigatorNum() {
     navigatorButtons.forEach((button, index) => {
         button.classList.remove("initial", "active", "answered", "marked", "needs-review");
@@ -174,12 +265,27 @@ function navigatorNum() {
             button.classList.add("active");
         }
     });
+    // Mark button state
     markBtn.classList.toggle("active", questionCopy[indexQues].status === QuestionStatus.Marked);
-    let count = selectedAnswers.filter((ans) => ans !== undefined).length;
+    // Count answered questions
+    let count = Object.keys(selectedAnswers).length;
     answeredCount.innerText = `${count}`;
     answeredProgress.style.width = `${(count / questionCopy.length) * 100}%`;
 }
-//calculator
+function gotoQuestion() {
+    questionNums.forEach((button, index) => {
+        button.addEventListener("click", () => {
+            indexQues = index;
+            displayCurrentQuestion();
+        });
+    });
+}
+gotoQuestion();
+// Start questions
+questionsDisplay();
+// =========================
+// CALCULATOR
+// =========================
 const calcDisplay = document.getElementById("calcDisplay");
 const calcKeys = document.querySelector(".calc-keys");
 const calcBtn = document.getElementById("calcBtn");
@@ -188,19 +294,24 @@ let calcCurrent = "0";
 let calcPrevious = "";
 let calcOperator = "";
 let calcShouldReset = false;
+// Display calculator value
 function renderCalculator() {
     calcDisplay.textContent = calcCurrent;
 }
+// Calculate result
 function calculate() {
     const first = Number(calcPrevious);
     const second = Number(calcCurrent);
     let result = second;
-    if (calcOperator === "+")
+    if (calcOperator === "+") {
         result = first + second;
-    if (calcOperator === "−")
+    }
+    if (calcOperator === "−") {
         result = first - second;
-    if (calcOperator === "×")
+    }
+    if (calcOperator === "×") {
         result = first * second;
+    }
     if (calcOperator === "÷") {
         result = second === 0 ? NaN : first / second;
     }
@@ -212,6 +323,7 @@ function calculate() {
     calcShouldReset = true;
     renderCalculator();
 }
+// Calculator buttons
 calcKeys.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-calc]");
     if (!button)
@@ -267,8 +379,8 @@ calcKeys.addEventListener("click", (event) => {
     }
     renderCalculator();
 });
+// Show / hide calculator
 calcBtn.addEventListener("click", () => {
     const collapsed = calculator.classList.toggle("collapsed");
     calcBtn.setAttribute("aria-expanded", String(!collapsed));
 });
-//submit
