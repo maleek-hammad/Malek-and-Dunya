@@ -462,7 +462,11 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
 }
-
+.exam-page .question-num.initial {
+  border-color: rgba(213, 226, 236, 0.9);
+  background: rgba(248, 251, 253, 0.85);
+  color: #526c80;
+}
 .exam-page .question-num {
   position: relative;
   min-width: 0;
@@ -993,7 +997,7 @@
 
 /* Submit Button */
 .sub-btn{
-  margin: 20px auto;
+  margin: 8px auto;
   text-align: center;
 }
 

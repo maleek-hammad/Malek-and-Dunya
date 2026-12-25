@@ -1,7 +1,15 @@
+export var QuestionStatus;
+(function (QuestionStatus) {
+    QuestionStatus["initial"] = "initial";
+    QuestionStatus["Answered"] = "answered";
+    QuestionStatus["NotAnswered"] = "needs-review";
+    QuestionStatus["Marked"] = "marked";
+    QuestionStatus["Current"] = "current";
+})(QuestionStatus || (QuestionStatus = {}));
 export const questions = [
     {
         number: 1,
-        marked: false,
+        status: QuestionStatus.initial,
         ques: "Is checking your partner's phone without permission ever justified?",
         answers: [
             "Yes, if you suspect they are hiding something.",
@@ -13,7 +21,7 @@ export const questions = [
     },
     {
         number: 2,
-        marked: false,
+        status: QuestionStatus.initial,
         ques: "Can jealousy be considered a sign of love?",
         answers: [
             "Yes, because it proves emotional attachment.",
@@ -25,7 +33,7 @@ export const questions = [
     },
     {
         number: 3,
-        marked: false,
+        status: QuestionStatus.initial,
         ques: "Should someone stay in a relationship because their partner promises to change?",
         answers: [
             "Yes, promises show commitment.",
@@ -37,7 +45,7 @@ export const questions = [
     },
     {
         number: 4,
-        marked: false,
+        status: QuestionStatus.initial,
         ques: "Is sacrificing your personal goals for your partner a healthy form of love?",
         answers: [
             "Yes, love sometimes requires giving up everything.",
@@ -49,7 +57,7 @@ export const questions = [
     },
     {
         number: 5,
-        marked: false,
+        status: QuestionStatus.initial,
         ques: "If your partner feels uncomfortable with one of your friendships, what is the healthiest response?",
         answers: [
             "End the friendship immediately to avoid conflict.",
@@ -61,7 +69,7 @@ export const questions = [
     },
     {
         number: 6,
-        marked: false,
+        status: QuestionStatus.initial,
         ques: "Can emotional manipulation happen even when someone claims to have good intentions?",
         answers: [
             "No, manipulation always requires harmful intentions.",
@@ -73,7 +81,7 @@ export const questions = [
     },
     {
         number: 7,
-        marked: false,
+        status: QuestionStatus.initial,
         ques: "Should forgiveness automatically mean giving someone another chance?",
         answers: [
             "Yes, otherwise forgiveness is not genuine.",
@@ -85,7 +93,7 @@ export const questions = [
     },
     {
         number: 8,
-        marked: false,
+        status: QuestionStatus.initial,
         ques: "Is it healthy to share every detail of your life with your partner?",
         answers: [
             "Yes, complete sharing is the only foundation of trust.",
@@ -97,7 +105,7 @@ export const questions = [
     },
     {
         number: 9,
-        marked: false,
+        status: QuestionStatus.initial,
         ques: "When a relationship repeatedly causes emotional distress, what should matter most?",
         answers: [
             "How much time and effort has already been invested.",
@@ -109,7 +117,7 @@ export const questions = [
     },
     {
         number: 10,
-        marked: false,
+        status: QuestionStatus.initial,
         ques: "Can a relationship be considered healthy if one partner has more power in decision-making?",
         answers: [
             "Yes, if the more dominant partner makes better decisions.",

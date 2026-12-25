@@ -1,4 +1,4 @@
-import { questions } from "../db/questions.db.js";
+import { questions, QuestionStatus } from "../db/questions.db.js";
 const joinButton = document.getElementById("joinExamButton");
 const welcomePage = document.getElementById("welcomePage");
 const examPage = document.getElementById("examPage");
@@ -18,6 +18,8 @@ let quesText = document.getElementById("questionText");
 let quesAnswers = document.getElementById("answers");
 let progressFill = document.getElementById("progressFill");
 let progressPercent = document.getElementById("progressPercent");
+let navigatorButtons = document.querySelectorAll(".question-num");
+let markBtn = document.getElementById("markBtn");
 async function fullScreen() {
     if (!document.fullscreenElement) {
         await document.documentElement.requestFullscreen();
@@ -90,30 +92,47 @@ function questionsDisplay() {
         let temp = questionCopy[i];
         questionCopy[i] = questionCopy[j];
         questionCopy[j] = temp;
+        navigatorNum();
     }
     currentNum.innerText = `${indexQues + 1}`;
     quesText.innerText = questionCopy[indexQues].ques;
     displayAnswers(questionCopy[indexQues].answers, indexQues);
     displayProgress(indexQues + 1);
     nextQuestion.addEventListener('click', () => {
+        if (questionCopy[indexQues].status === QuestionStatus.initial) {
+            questionCopy[indexQues].status = QuestionStatus.NotAnswered;
+        }
         indexQues++;
         currentNum.innerText = `${indexQues + 1}`;
         quesText.innerText = questionCopy[indexQues].ques;
         displayAnswers(questionCopy[indexQues].answers, indexQues);
         displayProgress(indexQues + 1);
         updateButtons();
+        navigatorNum();
     });
     prevQuestion.addEventListener('click', () => {
         if (indexQues > 0) {
+            if (questionCopy[indexQues].status === QuestionStatus.initial) {
+                questionCopy[indexQues].status = QuestionStatus.NotAnswered;
+            }
             indexQues--;
             currentNum.innerText = `${indexQues + 1}`;
             quesText.innerText = questionCopy[indexQues].ques;
             displayAnswers(questionCopy[indexQues].answers, indexQues);
             displayProgress(indexQues + 1);
             updateButtons();
+            navigatorNum();
         }
     });
 }
+markBtn.addEventListener('click', () => {
+    if (questionCopy[indexQues].status == QuestionStatus.Marked) {
+        questionCopy[indexQues].status = QuestionStatus.initial;
+    }
+    else {
+        questionCopy[indexQues].status = QuestionStatus.Marked;
+    }
+});
 questionsDisplay();
 // answer
 function displayAnswers(arr, numOfQuestion) {
@@ -127,5 +146,110 @@ function displayAnswers(arr, numOfQuestion) {
         label.appendChild(input);
         label.appendChild(document.createTextNode(ans));
         quesAnswers.appendChild(label);
+        input.addEventListener("change", () => {
+            questionCopy[numOfQuestion].status = QuestionStatus.Answered;
+            navigatorNum();
+        });
     });
 }
+//navigator
+function navigatorNum() {
+    navigatorButtons.forEach((button, index) => {
+        button.classList.remove("initial", "active", "answered", "marked", "needs-review");
+        if (index === indexQues) {
+            button.classList.add("active");
+        }
+        else {
+            button.classList.add(questionCopy[index].status);
+        }
+    });
+}
+//calculator
+const calcDisplay = document.getElementById("calcDisplay");
+const calcKeys = document.querySelector(".calc-keys");
+const calcBtn = document.getElementById("calcBtn");
+const calculator = document.getElementById("calculator");
+let calcCurrent = "0";
+let calcPrevious = "";
+let calcOperator = "";
+let calcShouldReset = false;
+function renderCalculator() {
+    calcDisplay.textContent = calcCurrent;
+}
+function calculate() {
+    const first = Number(calcPrevious);
+    const second = Number(calcCurrent);
+    let result = second;
+    if (calcOperator === "+")
+        result = first + second;
+    if (calcOperator === "−")
+        result = first - second;
+    if (calcOperator === "×")
+        result = first * second;
+    if (calcOperator === "÷") {
+        result = second === 0 ? NaN : first / second;
+    }
+    calcCurrent = Number.isFinite(result)
+        ? String(Number(result.toPrecision(10)))
+        : "Error";
+    calcPrevious = "";
+    calcOperator = "";
+    calcShouldReset = true;
+    renderCalculator();
+}
+calcKeys.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-calc]");
+    if (!button)
+        return;
+    const action = button.dataset.calc;
+    const value = button.dataset.value ?? "";
+    if (action === "clear") {
+        calcCurrent = "0";
+        calcPrevious = "";
+        calcOperator = "";
+        calcShouldReset = false;
+    }
+    else if (action === "back") {
+        calcCurrent = calcCurrent.length > 1 ? calcCurrent.slice(0, -1) : "0";
+    }
+    else if (action === "digit") {
+        if (calcCurrent === "Error" || calcShouldReset) {
+            calcCurrent = value;
+            calcShouldReset = false;
+        }
+        else {
+            calcCurrent = calcCurrent === "0" ? value : calcCurrent + value;
+        }
+    }
+    else if (action === "decimal") {
+        if (calcShouldReset || calcCurrent === "Error") {
+            calcCurrent = "0";
+            calcShouldReset = false;
+        }
+        if (!calcCurrent.includes(".")) {
+            calcCurrent += ".";
+        }
+    }
+    else if (action === "sign") {
+        if (calcCurrent !== "0" && calcCurrent !== "Error") {
+            calcCurrent = String(Number(calcCurrent) * -1);
+        }
+    }
+    else if (action === "operator") {
+        if (calcCurrent === "Error")
+            return;
+        if (calcPrevious && calcOperator && !calcShouldReset) {
+            calculate();
+        }
+        calcPrevious = calcCurrent;
+        calcOperator = value;
+        calcShouldReset = true;
+    }
+    else if (action === "equals") {
+        if (calcPrevious && calcOperator) {
+            calculate();
+        }
+    }
+    renderCalculator();
+});
+//submit
