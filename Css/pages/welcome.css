@@ -925,7 +925,7 @@
   min-height: 39px;
   padding: 0 17px;
   border: 1px solid transparent;
-  border-radius: 9px;
+  border-radius: 40px;
   font: inherit;
   font-size: 11px;
   font-weight: 800;
@@ -993,18 +993,42 @@
 /* =========================
    SUBMIT EXAM CONTAINER
 ========================= */
-
-
-/* Submit Button */
-.sub-btn{
-  margin: 8px auto;
-  text-align: center;
+.exam-page .question-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding-top: 15px;
+  border-top: 1px solid #edf1f5;
 }
 
-.exam-page .btn-submit:hover {
-  background: linear-gradient(135deg, rgb(131, 2, 2), rgb(139, 19, 19));
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(16, 43, 69, 0.25);
+/* خلي الأزرار الثلاثة ناحية الشمال */
+.exam-page .question-actions > .btn {
+  margin-left: 0;
+}
+
+/* Next Button */
+.exam-page .btn-primary {
+  margin-left: 0;
+}
+
+/* Submit Container */
+.exam-page .question-actions .sub-btn {
+  margin-left: auto;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 0;
+  width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Submit Button */
+.exam-page .question-actions .sub-btn .btn-submit {
+  width: fit-content;
+  min-height: 39px;
 }
 
 /* Mobile */
@@ -1030,9 +1054,9 @@
     padding: 12px;
   }
 
-  .exam-page .btn-submit {
-    width: 100%;
-    min-height: 30px;
+  .exam-page .sub-btn .btn-submit {
+    width: fit-content;
+    min-height: 42px;
   }
 }
 
@@ -1784,12 +1808,12 @@
     gap: 18px;
 
     width: 100%;
-    min-height: 75px;
+    min-height: 60px;
     padding: 0px 16px;
 
     background: #ffffff;
-    border: 2px solid #e5e9e9;
-    border-radius: 16px;
+    border: 1px solid #e5e9e9;
+    border-radius: 40px;
 
     color: #4b5960;
     font-size: 15px;
@@ -1869,6 +1893,39 @@
 .answers label:has(input:checked)::after {
     opacity: 1;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

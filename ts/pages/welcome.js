@@ -18,6 +18,8 @@ let quesText = document.getElementById("questionText");
 let quesAnswers = document.getElementById("answers");
 let progressFill = document.getElementById("progressFill");
 let progressPercent = document.getElementById("progressPercent");
+let answeredCount = document.getElementById("answeredCount");
+let answeredProgress = document.getElementById("answeredProgress");
 let navigatorButtons = document.querySelectorAll(".question-num");
 let markBtn = document.getElementById("markBtn");
 async function fullScreen() {
@@ -44,7 +46,7 @@ function formatTime(totalSeconds) {
     return `${formattedMin}:${formattedSec}`;
 }
 function logicTimer() {
-    let totalTime = 60;
+    let totalTime = 20 * 60;
     let timeToFormat = totalTime;
     timerText.innerText = formatTime(timeToFormat);
     let malek = setInterval(() => {
@@ -72,17 +74,19 @@ joinButton.addEventListener("click", async (e) => {
         console.log("Fullscreen Error:", error);
     }
 });
-// dynamic name 
+// dynamic name
 studentName.innerText = JSON.parse(sessionStorage.getItem("currentUser") || "[]").fullName;
-// logic of question 
+// logic of question
 let indexQues = 0;
 let questionCopy = [...questions];
+// saved answers (question index => answer index)
+let selectedAnswers = [];
 function updateButtons() {
     prevQuestion.classList.toggle("btn-disabled", indexQues === 0);
     nextQuestion.classList.toggle("btn-disabled", indexQues === questionCopy.length - 1);
 }
 function displayProgress(index) {
-    let quesProgressPer = index / 10 * 100;
+    let quesProgressPer = (index / 10) * 100;
     progressPercent.innerText = `${Math.floor(quesProgressPer)}%`;
     progressFill.style.width = `${quesProgressPer}%`;
 }
@@ -92,13 +96,14 @@ function questionsDisplay() {
         let temp = questionCopy[i];
         questionCopy[i] = questionCopy[j];
         questionCopy[j] = temp;
-        navigatorNum();
     }
     currentNum.innerText = `${indexQues + 1}`;
     quesText.innerText = questionCopy[indexQues].ques;
     displayAnswers(questionCopy[indexQues].answers, indexQues);
     displayProgress(indexQues + 1);
-    nextQuestion.addEventListener('click', () => {
+    updateButtons();
+    navigatorNum();
+    nextQuestion.addEventListener("click", () => {
         if (questionCopy[indexQues].status === QuestionStatus.initial) {
             questionCopy[indexQues].status = QuestionStatus.NotAnswered;
         }
@@ -110,7 +115,7 @@ function questionsDisplay() {
         updateButtons();
         navigatorNum();
     });
-    prevQuestion.addEventListener('click', () => {
+    prevQuestion.addEventListener("click", () => {
         if (indexQues > 0) {
             if (questionCopy[indexQues].status === QuestionStatus.initial) {
                 questionCopy[indexQues].status = QuestionStatus.NotAnswered;
@@ -125,13 +130,17 @@ function questionsDisplay() {
         }
     });
 }
-markBtn.addEventListener('click', () => {
+markBtn.addEventListener("click", () => {
     if (questionCopy[indexQues].status == QuestionStatus.Marked) {
-        questionCopy[indexQues].status = QuestionStatus.initial;
+        questionCopy[indexQues].status =
+            selectedAnswers[indexQues] === undefined
+                ? QuestionStatus.initial
+                : QuestionStatus.Answered;
     }
     else {
         questionCopy[indexQues].status = QuestionStatus.Marked;
     }
+    navigatorNum();
 });
 questionsDisplay();
 // answer
@@ -143,11 +152,15 @@ function displayAnswers(arr, numOfQuestion) {
         input.setAttribute("type", "radio");
         input.setAttribute("value", `${index}`);
         input.setAttribute("name", `ques${numOfQuestion}`);
+        input.checked = selectedAnswers[numOfQuestion] === index;
         label.appendChild(input);
         label.appendChild(document.createTextNode(ans));
         quesAnswers.appendChild(label);
         input.addEventListener("change", () => {
-            questionCopy[numOfQuestion].status = QuestionStatus.Answered;
+            selectedAnswers[numOfQuestion] = index;
+            if (questionCopy[numOfQuestion].status !== QuestionStatus.Marked) {
+                questionCopy[numOfQuestion].status = QuestionStatus.Answered;
+            }
             navigatorNum();
         });
     });
@@ -156,13 +169,15 @@ function displayAnswers(arr, numOfQuestion) {
 function navigatorNum() {
     navigatorButtons.forEach((button, index) => {
         button.classList.remove("initial", "active", "answered", "marked", "needs-review");
+        button.classList.add(questionCopy[index].status);
         if (index === indexQues) {
             button.classList.add("active");
         }
-        else {
-            button.classList.add(questionCopy[index].status);
-        }
     });
+    markBtn.classList.toggle("active", questionCopy[indexQues].status === QuestionStatus.Marked);
+    let count = selectedAnswers.filter((ans) => ans !== undefined).length;
+    answeredCount.innerText = `${count}`;
+    answeredProgress.style.width = `${(count / questionCopy.length) * 100}%`;
 }
 //calculator
 const calcDisplay = document.getElementById("calcDisplay");
@@ -251,5 +266,9 @@ calcKeys.addEventListener("click", (event) => {
         }
     }
     renderCalculator();
+});
+calcBtn.addEventListener("click", () => {
+    const collapsed = calculator.classList.toggle("collapsed");
+    calcBtn.setAttribute("aria-expanded", String(!collapsed));
 });
 //submit
