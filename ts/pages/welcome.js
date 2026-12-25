@@ -1,8 +1,8 @@
 import { questions, QuestionStatus } from "../db/questions.db.js";
+import { createExamGuard } from "./security.js";
 const joinButton = document.getElementById("joinExamButton");
 const welcomePage = document.getElementById("welcomePage");
 const examPage = document.getElementById("examPage");
-const cameraWrap = document.getElementById("camera-wrap");
 const cameraVideo = document.getElementById("cameraVideo");
 let timerText = document.getElementById("timeText");
 let studentName = document.getElementById("studentName");
@@ -20,18 +20,24 @@ let answeredProgress = document.getElementById("answeredProgress");
 let navigatorButtons = document.querySelectorAll(".question-num");
 let markBtn = document.getElementById("markBtn");
 let questionNums = document.querySelectorAll(".question-num");
-// =========================
-// FULLSCREEN & CAMERA
-// =========================
-async function fullScreen() {
-    if (!document.fullscreenElement) {
-        await document.documentElement.requestFullscreen();
+const currentUser = JSON.parse(sessionStorage.getItem("currentUser") || "{}");
+studentName.innerText = currentUser.fullName || "Student";
+let timerId;
+let isPaused = false;
+const guard = createExamGuard({
+    onPause: () => {
+        isPaused = true;
+        cameraVideo.pause();
+    },
+    onResume: () => {
+        isPaused = false;
+        cameraVideo.play();
     }
-}
+});
 async function permisionCamera() {
     const stream = await navigator.mediaDevices.getUserMedia({
         video: true,
-        audio: false,
+        audio: false
     });
     return stream;
 }
@@ -39,41 +45,6 @@ async function openCamera() {
     const permission = await permisionCamera();
     cameraVideo.srcObject = permission;
 }
-// =========================
-// handel غsh
-// =========================
-function handelغsh() {
-    window.addEventListener("contextmenu", (e) => {
-        e.preventDefault();
-    });
-    window.addEventListener("keydown", (e) => {
-        const key = e.key.toLowerCase();
-        // Ctrl shortcuts
-        if (e.ctrlKey && ["c", "v", "x", "a", "u", "s", "p"].includes(key)) {
-            e.preventDefault();
-        }
-        // Ctrl + Shift shortcuts
-        if (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) {
-            e.preventDefault();
-        }
-        // F12 - Developer Tools
-        if (e.key === "F12") {
-            e.preventDefault();
-        }
-        // Alt + Left / Right navigation
-        if (e.altKey && ["arrowleft", "arrowright"].includes(key)) {
-            e.preventDefault();
-        }
-        // Alt + Left / Right navigation
-        if (e.altKey && e.key === "ab") {
-            e.preventDefault();
-        }
-    });
-}
-handelغsh();
-// =========================
-// TIMER
-// =========================
 function formatTime(totalSeconds) {
     let min = Math.floor(totalSeconds / 60);
     let sec = totalSeconds % 60;
@@ -85,70 +56,56 @@ function logicTimer() {
     let totalTime = 20 * 60;
     let timeToFormat = totalTime;
     timerText.innerText = formatTime(timeToFormat);
-    let malek = setInterval(() => {
+    timerId = window.setInterval(() => {
+        if (isPaused)
+            return;
         timeToFormat--;
         let progress = ((totalTime - timeToFormat) / totalTime) * 100;
         fill.style.width = `${progress}%`;
         reaper.style.left = `${progress}%`;
         timerText.innerText = formatTime(timeToFormat);
         if (timeToFormat <= 0) {
-            clearInterval(malek);
+            clearInterval(timerId);
         }
     }, 1000);
 }
-// =========================
-// JOIN EXAM
-// =========================
 joinButton.addEventListener("click", async (e) => {
     e.preventDefault();
     try {
-        await fullScreen();
+        await guard.enterFullscreen();
         await openCamera();
         welcomePage.hidden = true;
         examPage.hidden = false;
         logicTimer();
+        guard.start();
     }
     catch (error) {
         console.log("Fullscreen / Camera Error:", error);
     }
 });
-// =========================
-// DYNAMIC STUDENT NAME
-// =========================
-const currentUser = JSON.parse(sessionStorage.getItem("currentUser") || "{}");
-studentName.innerText = currentUser.fullName || "Student";
-// =========================
-// QUESTIONS
-// =========================
 let indexQues = 0;
 let questionCopy = [...questions];
-// Shuffle questions once
 for (let i = questionCopy.length - 1; i > 0; i--) {
     let j = Math.floor(Math.random() * (i + 1));
     let temp = questionCopy[i];
     questionCopy[i] = questionCopy[j];
     questionCopy[j] = temp;
 }
-// Restore saved answers from sessionStorage
 let selectedAnswers = JSON.parse(sessionStorage.getItem("answers") || "{}");
-// =========================
-// UPDATE BUTTONS
-// =========================
+questionCopy.forEach((question) => {
+    if (selectedAnswers[question.number] !== undefined) {
+        question.status = QuestionStatus.Answered;
+    }
+});
 function updateButtons() {
     prevQuestion.classList.toggle("btn-disabled", indexQues === 0);
     nextQuestion.classList.toggle("btn-disabled", indexQues === questionCopy.length - 1);
 }
-// =========================
-// DISPLAY PROGRESS
-// =========================
 function displayProgress(index) {
     let quesProgressPer = (index / questionCopy.length) * 100;
     progressPercent.innerText = `${Math.floor(quesProgressPer)}%`;
     progressFill.style.width = `${quesProgressPer}%`;
 }
-// =========================
-// DISPLAY CURRENT QUESTION
-// =========================
 function displayCurrentQuestion() {
     let currentQuestion = questionCopy[indexQues];
     currentNum.innerText = `${indexQues + 1}`;
@@ -158,28 +115,20 @@ function displayCurrentQuestion() {
     updateButtons();
     navigatorNum();
 }
-// =========================
-// QUESTIONS NAVIGATION
-// =========================
 function questionsDisplay() {
-    // Display first question
     displayCurrentQuestion();
-    // Next question
     nextQuestion.addEventListener("click", () => {
-        if (indexQues >= questionCopy.length - 1) {
+        if (indexQues >= questionCopy.length - 1)
             return;
-        }
         if (questionCopy[indexQues].status === QuestionStatus.initial) {
             questionCopy[indexQues].status = QuestionStatus.NotAnswered;
         }
         indexQues++;
         displayCurrentQuestion();
     });
-    // Previous question
     prevQuestion.addEventListener("click", () => {
-        if (indexQues <= 0) {
+        if (indexQues <= 0)
             return;
-        }
         if (questionCopy[indexQues].status === QuestionStatus.initial) {
             questionCopy[indexQues].status = QuestionStatus.NotAnswered;
         }
@@ -187,9 +136,6 @@ function questionsDisplay() {
         displayCurrentQuestion();
     });
 }
-// =========================
-// MARK QUESTION
-// =========================
 markBtn.addEventListener("click", () => {
     let currentQuestion = questionCopy[indexQues];
     if (currentQuestion.status === QuestionStatus.Marked) {
@@ -203,9 +149,6 @@ markBtn.addEventListener("click", () => {
     }
     navigatorNum();
 });
-// =========================
-// DISPLAY ANSWERS
-// =========================
 function displayAnswers(arr, numOfQuestion) {
     quesAnswers.innerText = "";
     arr.forEach((ans, index) => {
@@ -214,18 +157,14 @@ function displayAnswers(arr, numOfQuestion) {
         input.setAttribute("type", "radio");
         input.setAttribute("value", `${index}`);
         input.setAttribute("name", `ques${numOfQuestion}`);
-        // Restore previously selected answer
         input.checked = selectedAnswers[numOfQuestion] === index;
         label.appendChild(input);
         label.appendChild(document.createTextNode(ans));
         quesAnswers.appendChild(label);
-        // Save answer when selected
         input.addEventListener("change", () => {
             let currentQuestion = questionCopy[indexQues];
             selectedAnswers[numOfQuestion] = index;
-            // Save answers in sessionStorage
             sessionStorage.setItem("answers", JSON.stringify(selectedAnswers));
-            // Update question status
             if (currentQuestion.status !== QuestionStatus.Marked) {
                 currentQuestion.status = QuestionStatus.Answered;
             }
@@ -233,9 +172,6 @@ function displayAnswers(arr, numOfQuestion) {
         });
     });
 }
-// =========================
-// count point
-// =========================
 let points = 0;
 function countPoints(obj) {
     points = 0;
@@ -247,16 +183,6 @@ function countPoints(obj) {
     });
     return points;
 }
-// =========================
-// goto result
-// =========================
-function gotoHell() {
-    window.location.replace('./result');
-    let totalScore = countPoints(selectedAnswers);
-}
-// =========================
-// QUESTION NAVIGATOR
-// =========================
 function navigatorNum() {
     navigatorButtons.forEach((button, index) => {
         button.classList.remove("initial", "active", "answered", "marked", "needs-review");
@@ -265,9 +191,7 @@ function navigatorNum() {
             button.classList.add("active");
         }
     });
-    // Mark button state
     markBtn.classList.toggle("active", questionCopy[indexQues].status === QuestionStatus.Marked);
-    // Count answered questions
     let count = Object.keys(selectedAnswers).length;
     answeredCount.innerText = `${count}`;
     answeredProgress.style.width = `${(count / questionCopy.length) * 100}%`;
@@ -275,17 +199,18 @@ function navigatorNum() {
 function gotoQuestion() {
     questionNums.forEach((button, index) => {
         button.addEventListener("click", () => {
+            if (index < 0 || index >= questionCopy.length)
+                return;
+            if (questionCopy[indexQues].status === QuestionStatus.initial) {
+                questionCopy[indexQues].status = QuestionStatus.NotAnswered;
+            }
             indexQues = index;
             displayCurrentQuestion();
         });
     });
 }
 gotoQuestion();
-// Start questions
 questionsDisplay();
-// =========================
-// CALCULATOR
-// =========================
 const calcDisplay = document.getElementById("calcDisplay");
 const calcKeys = document.querySelector(".calc-keys");
 const calcBtn = document.getElementById("calcBtn");
@@ -294,27 +219,21 @@ let calcCurrent = "0";
 let calcPrevious = "";
 let calcOperator = "";
 let calcShouldReset = false;
-// Display calculator value
 function renderCalculator() {
     calcDisplay.textContent = calcCurrent;
 }
-// Calculate result
 function calculate() {
     const first = Number(calcPrevious);
     const second = Number(calcCurrent);
     let result = second;
-    if (calcOperator === "+") {
+    if (calcOperator === "+")
         result = first + second;
-    }
-    if (calcOperator === "−") {
+    if (calcOperator === "−")
         result = first - second;
-    }
-    if (calcOperator === "×") {
+    if (calcOperator === "×")
         result = first * second;
-    }
-    if (calcOperator === "÷") {
+    if (calcOperator === "÷")
         result = second === 0 ? NaN : first / second;
-    }
     calcCurrent = Number.isFinite(result)
         ? String(Number(result.toPrecision(10)))
         : "Error";
@@ -323,7 +242,6 @@ function calculate() {
     calcShouldReset = true;
     renderCalculator();
 }
-// Calculator buttons
 calcKeys.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-calc]");
     if (!button)
@@ -379,7 +297,6 @@ calcKeys.addEventListener("click", (event) => {
     }
     renderCalculator();
 });
-// Show / hide calculator
 calcBtn.addEventListener("click", () => {
     const collapsed = calculator.classList.toggle("collapsed");
     calcBtn.setAttribute("aria-expanded", String(!collapsed));

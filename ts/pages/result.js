@@ -1,68 +1,23 @@
+const currentUser = JSON.parse(sessionStorage.getItem("currentUser") || "{}");
 const examResult = {
-    studentName: "Ahmed Mohamed",
-    examName: "Final Exam — Web Development",
-    subject: "Web Development",
-    totalQuestions: 50,
-    totalMarks: 50,
-    score: 42,
-    correct: 42,
-    wrong: 6,
-    unanswered: 2,
-    duration: 60,
-    timeSpent: 48,
-    classRank: 7
+    studentName: currentUser.fullName || "Student",
+    score: Number(sessionStorage.getItem("score") || 0),
+    totalMarks: Number(sessionStorage.getItem("totalMarks") || 0),
 };
-/* =====================================================
-   2. CALCULATIONS
-===================================================== */
-const percentage = (examResult.score / examResult.totalMarks) * 100;
-const accuracy = (examResult.correct / (examResult.correct + examResult.wrong)) * 100;
-const remainingTime = examResult.duration - examResult.timeSpent;
-/* =====================================================
-   3. HELPER FUNCTION
-===================================================== */
+const crackSound = new Audio("../../assets/audio/crack.mp3");
+crackSound.preload = "auto";
 function setText(id, value) {
     const element = document.getElementById(id);
     if (element) {
         element.textContent = value;
     }
 }
-/* =====================================================
-   4. STUDENT INFORMATION
-===================================================== */
 setText("studentName", examResult.studentName);
 setText("studentNameNav", examResult.studentName);
 setText("studentAvatar", examResult.studentName
     .split(" ")
-    .map(name => name.charAt(0))
+    .map((name) => name.charAt(0))
     .join(""));
-setText("examName", examResult.examName);
-setText("subjectTag", examResult.subject);
-setText("questionsTag", examResult.totalQuestions + " questions");
-setText("durationTag", examResult.duration + " minutes");
-/* =====================================================
-   5. STATISTICS
-===================================================== */
-setText("finalScore", examResult.score.toString());
-setText("scoreTotal", "/ " + examResult.totalMarks);
-setText("classRank", examResult.classRank.toString());
-setText("accuracy", Math.round(accuracy).toString());
-setText("accuracyDetails", examResult.correct +
-    " correct of " +
-    (examResult.correct + examResult.wrong) +
-    " answered");
-setText("timeSpent", examResult.timeSpent.toString());
-setText("timeRemaining", remainingTime + " min left of " + examResult.duration);
-setText("correctAnswers", examResult.correct.toString());
-setText("wrongAnswers", examResult.wrong.toString());
-setText("unanswered", examResult.unanswered.toString());
-/* =====================================================
-   6. PROGRESS BAR
-===================================================== */
-const progress = document.getElementById("scoreProgress");
-if (progress) {
-    progress.style.width = percentage + "%";
-}
 function random(min, max) {
     return min + Math.random() * (max - min);
 }
@@ -79,9 +34,6 @@ function getElement(id) {
     }
     return element;
 }
-/* =====================================================
-   8. DRAW THE NUT
-===================================================== */
 const nutShape = `
 M42 3
 C47 3 52 6 58 11
@@ -157,9 +109,6 @@ function nutSVG() {
     </svg>
   `;
 }
-/* =====================================================
-   9. DRAW THE NUT KERNEL
-===================================================== */
 function kernelSVG() {
     return `
     <svg viewBox="0 0 84 92" width="84" height="92">
@@ -186,9 +135,6 @@ function kernelSVG() {
     </svg>
   `;
 }
-/* =====================================================
-   10. NUTCRACKER ARMS
-===================================================== */
 const hingeX = 366;
 const hingeY = 180;
 function setAngle(angle) {
@@ -219,15 +165,15 @@ function makePieces() {
     function point(angle, radius) {
         return [
             50 + Math.cos(angle) * radius * 0.62,
-            50 + Math.sin(angle) * radius * 0.68
+            50 + Math.sin(angle) * radius * 0.68,
         ];
     }
-    const inner = angles.map(angle => point(angle, random(22, 34)));
-    const outer = angles.map(angle => point(angle, random(85, 100)));
+    const inner = angles.map((angle) => point(angle, random(22, 34)));
+    const outer = angles.map((angle) => point(angle, random(85, 100)));
     function middle(first, second) {
         return [
             (first[0] + second[0]) / 2 + random(-5, 5),
-            (first[1] + second[1]) / 2 + random(-5, 5)
+            (first[1] + second[1]) / 2 + random(-5, 5),
         ];
     }
     const spokes = inner.map((value, i) => middle(value, outer[i]));
@@ -237,7 +183,7 @@ function makePieces() {
         const next = (i + 1) % count;
         pieces.push({
             outer: false,
-            points: [[50, 50], inner[i], ring[i], inner[next]]
+            points: [[50, 50], inner[i], ring[i], inner[next]],
         });
         pieces.push({
             outer: true,
@@ -248,33 +194,28 @@ function makePieces() {
                 outer[next],
                 spokes[next],
                 inner[next],
-                ring[i]
-            ]
+                ring[i],
+            ],
         });
     }
     return pieces;
 }
-/* =====================================================
-   12. CREATE FLYING FRAGMENTS
-===================================================== */
 function createFragments(stage) {
     const fragments = [];
-    makePieces().forEach(piece => {
+    makePieces().forEach((piece) => {
         const element = document.createElement("div");
         element.className = "frag";
         const clipped = document.createElement("div");
         clipped.style.width = "100%";
         clipped.style.height = "100%";
         clipped.style.clipPath = `polygon(${piece.points
-            .map(p => p[0] + "% " + p[1] + "%")
+            .map((p) => p[0] + "% " + p[1] + "%")
             .join(",")})`;
         clipped.innerHTML = nutSVG();
         element.appendChild(clipped);
         stage.appendChild(element);
-        const centerX = piece.points.reduce((sum, p) => sum + p[0], 0) / piece.points.length -
-            50;
-        const centerY = piece.points.reduce((sum, p) => sum + p[1], 0) / piece.points.length -
-            50;
+        const centerX = piece.points.reduce((sum, p) => sum + p[0], 0) / piece.points.length - 50;
+        const centerY = piece.points.reduce((sum, p) => sum + p[1], 0) / piece.points.length - 50;
         const length = Math.hypot(centerX, centerY) || 1;
         const speed = piece.outer ? random(220, 420) : random(110, 230);
         fragments.push({
@@ -286,14 +227,11 @@ function createFragments(stage) {
             vy: (centerY / length) * speed - random(150, 340),
             vr: random(-520, 520),
             floor: 190 - centerY * 0.92 - random(2, 10),
-            bounces: 0
+            bounces: 0,
         });
     });
     return fragments;
 }
-/* =====================================================
-   13. CREATE DUST PARTICLES
-===================================================== */
 function createDust(stage) {
     const particles = [];
     const colors = ["#c9a06a", "#a8743a", "#e6cfa0", "#7a4a1d"];
@@ -314,14 +252,11 @@ function createDust(stage) {
             x: 0,
             y: 0,
             vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 120
+            vy: Math.sin(angle) * speed - 120,
         });
     }
     return particles;
 }
-/* =====================================================
-   14. FRAGMENT PHYSICS
-===================================================== */
 function burst(stage) {
     const fragments = createFragments(stage);
     const particles = createDust(stage);
@@ -331,14 +266,11 @@ function burst(stage) {
         const delta = Math.min(0.033, (now - lastTime) / 1000);
         lastTime = now;
         elapsed += delta;
-        fragments.forEach(fragment => {
-            // Gravity
+        fragments.forEach((fragment) => {
             fragment.vy += 1500 * delta;
-            // Movement
             fragment.x += fragment.vx * delta;
             fragment.y += fragment.vy * delta;
             fragment.rotation += fragment.vr * delta;
-            // Bounce
             if (fragment.y > fragment.floor) {
                 fragment.y = fragment.floor;
                 fragment.vy *= -0.32;
@@ -356,7 +288,7 @@ function burst(stage) {
                 fragment.el.style.opacity = String(Math.max(0, 1 - (elapsed - 1.7) / 0.6));
             }
         });
-        particles.forEach(particle => {
+        particles.forEach((particle) => {
             particle.vy += 420 * delta;
             particle.vx *= 0.96;
             particle.vy *= 0.985;
@@ -369,15 +301,12 @@ function burst(stage) {
             requestAnimationFrame(animate);
         }
         else {
-            fragments.forEach(fragment => fragment.el.remove());
-            particles.forEach(particle => particle.el.remove());
+            fragments.forEach((fragment) => fragment.el.remove());
+            particles.forEach((particle) => particle.el.remove());
         }
     }
     requestAnimationFrame(animate);
 }
-/* =====================================================
-   15. START NUTCRACKER
-===================================================== */
 const stage = getElement("stage");
 const nut = getElement("nut");
 const kernel = getElement("kernel");
@@ -386,7 +315,6 @@ const crack = getElement("crack");
 nut.innerHTML = nutSVG();
 kernel.innerHTML = kernelSVG();
 setAngle(40);
-// Responsive size
 function fitStage() {
     const hero = stage.closest(".hero");
     const room = hero?.clientWidth ?? window.innerWidth;
@@ -397,6 +325,13 @@ window.addEventListener("resize", fitStage);
 fitStage();
 let busy = false;
 let resultShown = false;
+stage.addEventListener("mouseenter", () => {
+    if (busy)
+        return;
+    crackSound.play().catch((error) => {
+        console.log("Sound Error:", error);
+    });
+});
 stage.addEventListener("click", () => {
     if (busy)
         return;
@@ -406,47 +341,29 @@ stage.addEventListener("click", () => {
     if (hint) {
         hint.style.visibility = "hidden";
     }
-    // Squeeze
     moveArms(40, 31, 540, easeIn);
-    // Vibration
     let count = 0;
     const vibration = window.setInterval(() => {
         const movement = Math.min(2.4, ++count * 0.12);
         nut.style.transform = `translate(${random(-movement, movement)}px, ${random(-movement, movement)}px) rotate(${random(-movement, movement)}deg)`;
     }, 30);
-    // Crack lines
     window.setTimeout(() => {
         crack.classList.add("on");
     }, 250);
-    // Shell breaks
     window.setTimeout(() => {
         clearInterval(vibration);
         nut.style.display = "none";
         crack.style.display = "none";
-        /* =================================
-           SOUND CONDITIONS
-        ================================= */
-        if (examResult.score > examResult.totalMarks / 2) {
-            // ADD SUCCESS SOUND HERE
-        }
-        else {
-            // ADD FAIL SOUND HERE
-        }
-        // Flying pieces
         burst(stage);
-        // Show kernel
         kernel.classList.add("show");
-        // Shake
         stage.classList.add("shake");
         window.setTimeout(() => {
             stage.classList.remove("shake");
         }, 420);
-        // Open cracker
         moveArms(31, 23, 70, easeOut, () => {
             moveArms(23, 38, 750, easeOut);
         });
-    }, 820);
-    // Open result after breaking
+    }, 750);
     window.setTimeout(() => {
         if (resultShown)
             return;
@@ -454,20 +371,11 @@ stage.addEventListener("click", () => {
         showResult();
     }, 2100);
 });
-/* =====================================================
-   16. SHOW RESULT POPUP
-===================================================== */
 function showResult() {
     const dashboard = getElement("dashboard");
     const popup = getElement("resultPopup");
-    // Unlock dashboard
     dashboard.classList.remove("locked");
     dashboard.classList.add("unlocked");
-    // Score
-    setText("popupScore", examResult.score.toString());
-    setText("popupTotal", "/ " + examResult.totalMarks);
-    setText("popupPercentage", Math.round(percentage) + "%");
-    // Pass or fail
     if (examResult.score > examResult.totalMarks / 2) {
         setText("popupEmoji", "🏆");
         setText("popupMessage", "Congratulations!");
@@ -480,9 +388,6 @@ function showResult() {
     }
     popup.classList.add("show");
 }
-/* =====================================================
-   17. POPUP BUTTONS
-===================================================== */
 const closePopup = document.getElementById("closePopup");
 closePopup?.addEventListener("click", () => {
     getElement("resultPopup").classList.remove("show");
@@ -492,12 +397,9 @@ viewResult?.addEventListener("click", () => {
     getElement("resultPopup").classList.remove("show");
     getElement("dashboard").scrollIntoView({
         behavior: "smooth",
-        block: "start"
+        block: "start",
     });
 });
-/* =====================================================
-   18. DARK / LIGHT MODE
-===================================================== */
 const lamp = document.getElementById("lamp");
 lamp?.addEventListener("click", () => {
     document.body.classList.toggle("dark-mode");
