@@ -9,6 +9,9 @@
     <title>Exam Result | EXAMLY</title>
 
     <link rel="stylesheet" href="/Css/pages/result.css">
+        <script type="module" src="/ts/auth/guard/auth.guard.js"></script>
+
+
 </head>
 
 <body>
@@ -27,7 +30,7 @@
 
             <div class="avatar" id="studentAvatar">AM</div>
 
-            <a href="#" class="logout-btn">Logout</a>
+            <a href="#" id="log-btn" class="logout-btn">Logout</a>
 
         </div>
 
@@ -222,8 +225,8 @@
                     </div>
 
                     <h2>
-                        <span id="finalScore">42</span>
-                        <small id="scoreTotal">/ 50</small>
+                        <span id="finalScore">14</span>
+                        <small id="scoreTotal">/ 20</small>
                     </h2>
 
                     <p class="green-text" id="scoreDifference">
@@ -244,7 +247,7 @@
                     </div>
 
                     <h2>
-                        #<span id="classRank">7</span>
+                        #<span id="classRank">2</span>
                         <small>of 120</small>
                     </h2>
 
@@ -270,7 +273,7 @@
                     </h2>
 
                     <p class="muted-text" id="accuracyDetails">
-                        42 correct of 48 answered
+                        14 correct of 20 answered
                     </p>
 
                 </div>
@@ -287,11 +290,11 @@
                     </div>
 
                     <h2>
-                        <span id="timeSpent">48</span><small> min</small>
+                        <span id="timeSpent">6</span><small> min</small>
                     </h2>
 
                     <p class="muted-text" id="timeRemaining">
-                        12 min left of 60
+                        4 min left of 10
                     </p>
 
                 </div>
@@ -511,23 +514,23 @@
                         <g class="radar-labels">
 
                             <text x="200" y="32" text-anchor="middle">
-                                HTML &amp; CSS
+                                ITI day life
                             </text>
 
                             <text x="326" y="125">
-                                JavaScript
+                                ping pong
                             </text>
 
                             <text x="270" y="265">
-                                TypeScript
+                                soft skills
                             </text>
 
                             <text x="130" y="265">
-                                React
+                                attend
                             </text>
 
                             <text x="10" y="125">
-                                Git &amp; Deploy
+                                Donia & Malek
                             </text>
 
                         </g>
@@ -566,7 +569,7 @@
 
                         <span>Correct answers</span>
 
-                        <strong id="correctAnswers">42</strong>
+                        <strong id="correctAnswers">14</strong>
 
                     </div>
 
@@ -582,7 +585,7 @@
 
                         <span>Unanswered</span>
 
-                        <strong id="unanswered">2</strong>
+                        <strong id="unanswered">0</strong>
 
                     </div>
 

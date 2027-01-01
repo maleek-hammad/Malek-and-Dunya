@@ -34,7 +34,7 @@ submitBtn.addEventListener('click',(e)=>{
         
         sessionStorage.setItem("currentUser", JSON.stringify(foundUser));
         
-        window.location.href = "./welcome.html";
+        window.location.replace("./welcome.html");
     }
     else{
     alert('login failed')

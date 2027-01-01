@@ -6,34 +6,151 @@ interface ExamResult {
   totalMarks: number;
 }
 
+// ==============================
+// 1. Get Student Data
+// ==============================
+
 const currentUser = JSON.parse(sessionStorage.getItem("currentUser") || "{}");
 
+const storedAnswers: Record<string, number> = JSON.parse(
+  sessionStorage.getItem("answers") || "{}",
+);
+
+// Read the same keys saved from welcome.js
+const totalQuestions = Number(
+  sessionStorage.getItem("totalQuestions") ??
+    sessionStorage.getItem("totalMarks") ??
+    0,
+);
+
+const savedScore = Number(
+  sessionStorage.getItem("examScore") ?? sessionStorage.getItem("score") ?? 0,
+);
+
+const safeTotal = Math.max(0, totalQuestions);
+
+const safeScore = Math.min(safeTotal, Math.max(0, savedScore));
+
+// ==============================
+// 2. Calculate Exam Statistics
+// ==============================
+
+const answeredCount = Math.min(safeTotal, Object.keys(storedAnswers).length);
+
+const wrongCount = Math.max(0, answeredCount - safeScore);
+
+const unansweredCount = Math.max(0, safeTotal - answeredCount);
+
+const scorePercentage =
+  safeTotal > 0 ? Math.round((safeScore / safeTotal) * 100) : 0;
+
+const accuracy =
+  answeredCount > 0 ? Math.round((safeScore / answeredCount) * 100) : 0;
+
+// ==============================
+// 3. Exam Result Object
+// ==============================
+
+
+const logoutBtn = document.getElementById("log-btn") as HTMLButtonElement;
+
+logoutBtn.addEventListener("click", () => {
+  sessionStorage.clear();
+  window.location.replace("./auth.html");
+});
 const examResult: ExamResult = {
-  studentName: currentUser.fullName || "Student",
-  score: Number(sessionStorage.getItem("score") || 0),
-  totalMarks: Number(sessionStorage.getItem("totalMarks") || 0),
+  studentName:
+    currentUser.fullName ||
+    [currentUser.firstName, currentUser.lastName].filter(Boolean).join(" ") ||
+    "Student",
+
+  score: safeScore,
+  totalMarks: safeTotal,
 };
+
+// ==============================
+// 4. Audio
+// ==============================
 
 const crackSound = new Audio("../../assets/audio/crack.mp3");
 crackSound.preload = "auto";
 
+// ==============================
+// 5. Helper Functions
+// ==============================
+
 function setText(id: string, value: string): void {
   const element = document.getElementById(id);
+
   if (element) {
     element.textContent = value;
   }
 }
 
-setText("studentName", examResult.studentName);
-setText("studentNameNav", examResult.studentName);
+// ==============================
+// 6. Display Exam Result
+// ==============================
 
-setText(
-  "studentAvatar",
-  examResult.studentName
-    .split(" ")
-    .map((name) => name.charAt(0))
-    .join(""),
-);
+function displayExamResult(): void {
+  // Student Information
+  setText("studentName", examResult.studentName);
+  setText("studentNameNav", examResult.studentName);
+
+  setText(
+    "studentAvatar",
+    examResult.studentName
+      .split(" ")
+      .filter(Boolean)
+      .map((name) => name.charAt(0))
+      .join("")
+      .toUpperCase(),
+  );
+
+  // Final Score
+  setText("finalScore", String(examResult.score));
+  setText("scoreTotal", `/ ${examResult.totalMarks}`);
+
+  setText(
+    "scoreDifference",
+    scorePercentage >= 50 ? "Great performance!" : "Keep practicing!",
+  );
+
+  // Accuracy
+  setText("accuracy", String(accuracy));
+
+  setText(
+    "accuracyDetails",
+    `${examResult.score} correct of ${answeredCount} answered`,
+  );
+
+  // Answer Summary
+  setText("correctAnswers", String(examResult.score));
+  setText("wrongAnswers", String(wrongCount));
+  setText("unanswered", String(unansweredCount));
+
+  // Questions Count
+  setText("questionsTag", `${examResult.totalMarks} questions`);
+
+  // Progress Bar
+  const progress = document.getElementById(
+    "scoreProgress",
+  ) as HTMLElement | null;
+
+  if (progress) {
+    progress.style.width = `${scorePercentage}%`;
+  }
+
+  // Popup Score
+  setText("popupScore", String(examResult.score));
+  setText("popupTotal", `/ ${examResult.totalMarks}`);
+  setText("popupPercentage", `${scorePercentage}%`);
+}
+
+displayExamResult();
+
+// ==============================
+// 7. Animation Interfaces
+// ==============================
 
 type Point = [number, number];
 
@@ -57,6 +174,10 @@ interface Dust {
   vy: number;
 }
 
+// ==============================
+// 8. Animation Helpers
+// ==============================
+
 function random(min: number, max: number): number {
   return min + Math.random() * (max - min);
 }
@@ -71,11 +192,17 @@ function easeOut(value: number): number {
 
 function getElement<T extends Element>(id: string): T {
   const element = document.getElementById(id);
+
   if (!element) {
     throw new Error(`Element not found: ${id}`);
   }
+
   return element as unknown as T;
 }
+
+// ==============================
+// 9. Nut Shape
+// ==============================
 
 const nutShape = `
 M42 3
@@ -91,11 +218,13 @@ let uniqueID = 0;
 
 function nutSVG(): string {
   uniqueID++;
+
   const id = uniqueID;
 
   return `
     <svg viewBox="0 0 84 92" width="84" height="92">
       <defs>
+
         <radialGradient id="nutColor${id}" cx=".34" cy=".28" r=".95">
           <stop offset="0" stop-color="#e9b877"/>
           <stop offset=".45" stop-color="#b3713a"/>
@@ -114,6 +243,7 @@ function nutSVG(): string {
             baseFrequency=".85 .045"
             numOctaves="3"
             seed="${id * 7}"/>
+
           <feColorMatrix values="
             0 0 0 0 .2
             0 0 0 0 .09
@@ -124,33 +254,70 @@ function nutSVG(): string {
         <clipPath id="nutClip${id}">
           <path d="${nutShape}"/>
         </clipPath>
+
       </defs>
 
       <g clip-path="url(#nutClip${id})">
+
         <path d="${nutShape}" fill="url(#nutColor${id})"/>
 
-        <rect width="84" height="92"
+        <rect
+          width="84"
+          height="92"
           filter="url(#nutTexture${id})"
           opacity=".75"/>
 
-        <g fill="none" stroke="#3a1c07" stroke-opacity=".3" stroke-width="1.1">
+        <g
+          fill="none"
+          stroke="#3a1c07"
+          stroke-opacity=".3"
+          stroke-width="1.1">
+
           <path d="M42 3 C30 28 26 60 34 92"/>
           <path d="M42 3 C40 30 40 60 42 92"/>
           <path d="M42 3 C54 30 58 60 50 92"/>
           <path d="M30 8 C12 30 8 62 22 90"/>
           <path d="M54 8 C72 30 76 62 62 90"/>
+
         </g>
 
-        <rect width="84" height="92" fill="url(#nutShade${id})"/>
+        <rect
+          width="84"
+          height="92"
+          fill="url(#nutShade${id})"/>
 
-        <ellipse cx="42" cy="89" rx="26" ry="13" fill="#f1dcaf"/>
-        <ellipse cx="42" cy="89" rx="26" ry="13"
-          fill="none" stroke="#8c6633" stroke-width="1.6"/>
-        <ellipse cx="42" cy="87" rx="14" ry="6" fill="#d9bd88"/>
+        <ellipse
+          cx="42"
+          cy="89"
+          rx="26"
+          ry="13"
+          fill="#f1dcaf"/>
 
-        <ellipse cx="29" cy="25" rx="9" ry="16"
-          fill="#fff" opacity=".24"
+        <ellipse
+          cx="42"
+          cy="89"
+          rx="26"
+          ry="13"
+          fill="none"
+          stroke="#8c6633"
+          stroke-width="1.6"/>
+
+        <ellipse
+          cx="42"
+          cy="87"
+          rx="14"
+          ry="6"
+          fill="#d9bd88"/>
+
+        <ellipse
+          cx="29"
+          cy="25"
+          rx="9"
+          ry="16"
+          fill="#fff"
+          opacity=".24"
           transform="rotate(24 29 25)"/>
+
       </g>
     </svg>
   `;
@@ -159,6 +326,7 @@ function nutSVG(): string {
 function kernelSVG(): string {
   return `
     <svg viewBox="0 0 84 92" width="84" height="92">
+
       <defs>
         <radialGradient id="kernelColor" cx=".38" cy=".3" r=".85">
           <stop offset="0" stop-color="#fbefd2"/>
@@ -176,12 +344,22 @@ function kernelSVG(): string {
         C14 30 26 14 42 14Z"
         fill="url(#kernelColor)"/>
 
-      <ellipse cx="33" cy="40" rx="6" ry="11"
-        fill="#fff" opacity=".35"
+      <ellipse
+        cx="33"
+        cy="40"
+        rx="6"
+        ry="11"
+        fill="#fff"
+        opacity=".35"
         transform="rotate(20 33 40)"/>
+
     </svg>
   `;
 }
+
+// ==============================
+// 10. Nutcracker Arms
+// ==============================
 
 const hingeX = 366;
 const hingeY = 180;
@@ -209,6 +387,7 @@ function moveArms(
 
   function animate(now: number): void {
     const progressValue = Math.min(1, (now - start) / duration);
+
     const value = easing(progressValue);
 
     setAngle(from + (to - from) * value);
@@ -222,6 +401,10 @@ function moveArms(
 
   requestAnimationFrame(animate);
 }
+
+// ==============================
+// 11. Nut Pieces
+// ==============================
 
 interface Piece {
   points: Point[];
@@ -244,6 +427,7 @@ function makePieces(): Piece[] {
   }
 
   const inner = angles.map((angle) => point(angle, random(22, 34)));
+
   const outer = angles.map((angle) => point(angle, random(85, 100)));
 
   function middle(first: Point, second: Point): Point {
@@ -284,6 +468,10 @@ function makePieces(): Piece[] {
   return pieces;
 }
 
+// ==============================
+// 12. Create Fragments
+// ==============================
+
 function createFragments(stage: HTMLElement): Fragment[] {
   const fragments: Fragment[] = [];
 
@@ -292,8 +480,10 @@ function createFragments(stage: HTMLElement): Fragment[] {
     element.className = "frag";
 
     const clipped = document.createElement("div");
+
     clipped.style.width = "100%";
     clipped.style.height = "100%";
+
     clipped.style.clipPath = `polygon(${piece.points
       .map((p) => p[0] + "% " + p[1] + "%")
       .join(",")})`;
@@ -318,16 +508,25 @@ function createFragments(stage: HTMLElement): Fragment[] {
       x: 0,
       y: 0,
       rotation: 0,
+
       vx: (centerX / length) * speed + random(-40, 40),
+
       vy: (centerY / length) * speed - random(150, 340),
+
       vr: random(-520, 520),
+
       floor: 190 - centerY * 0.92 - random(2, 10),
+
       bounces: 0,
     });
   });
 
   return fragments;
 }
+
+// ==============================
+// 13. Create Dust
+// ==============================
 
 function createDust(stage: HTMLElement): Dust[] {
   const particles: Dust[] = [];
@@ -339,10 +538,13 @@ function createDust(stage: HTMLElement): Dust[] {
     const size = random(2, 6);
 
     element.className = "dust";
+
     element.style.width = size + "px";
     element.style.height = size + "px";
+
     element.style.left = "295px";
     element.style.top = "180px";
+
     element.style.background = colors[i % colors.length] ?? "#c9a06a";
 
     stage.appendChild(element);
@@ -362,6 +564,10 @@ function createDust(stage: HTMLElement): Dust[] {
   return particles;
 }
 
+// ==============================
+// 14. Burst Animation
+// ==============================
+
 function burst(stage: HTMLElement): void {
   const fragments = createFragments(stage);
   const particles = createDust(stage);
@@ -371,6 +577,7 @@ function burst(stage: HTMLElement): void {
 
   function animate(now: number): void {
     const delta = Math.min(0.033, (now - lastTime) / 1000);
+
     lastTime = now;
     elapsed += delta;
 
@@ -379,13 +586,16 @@ function burst(stage: HTMLElement): void {
 
       fragment.x += fragment.vx * delta;
       fragment.y += fragment.vy * delta;
+
       fragment.rotation += fragment.vr * delta;
 
       if (fragment.y > fragment.floor) {
         fragment.y = fragment.floor;
+
         fragment.vy *= -0.32;
         fragment.vx *= 0.72;
         fragment.vr *= 0.55;
+
         fragment.bounces++;
 
         if (fragment.bounces > 2) {
@@ -406,6 +616,7 @@ function burst(stage: HTMLElement): void {
 
     particles.forEach((particle) => {
       particle.vy += 420 * delta;
+
       particle.vx *= 0.96;
       particle.vy *= 0.985;
 
@@ -428,10 +639,18 @@ function burst(stage: HTMLElement): void {
   requestAnimationFrame(animate);
 }
 
+// ==============================
+// 15. Get HTML Elements
+// ==============================
+
 const stage = getElement<HTMLButtonElement>("stage");
+
 const nut = getElement<HTMLDivElement>("nut");
+
 const kernel = getElement<HTMLDivElement>("kernel");
+
 const ring = getElement<HTMLDivElement>("ring");
+
 const crack = getElement<SVGElement>("crack");
 
 nut.innerHTML = nutSVG();
@@ -439,8 +658,13 @@ kernel.innerHTML = kernelSVG();
 
 setAngle(40);
 
+// ==============================
+// 16. Responsive Stage
+// ==============================
+
 function fitStage(): void {
   const hero = stage.closest(".hero") as HTMLElement | null;
+
   const room = hero?.clientWidth ?? window.innerWidth;
 
   const scale = Math.min(1, Math.max(0.55, (room - 60) / 460));
@@ -449,10 +673,16 @@ function fitStage(): void {
 }
 
 window.addEventListener("resize", fitStage);
+
 fitStage();
+
+// ==============================
+// 17. Nutcracker Interaction
+// ==============================
 
 let busy = false;
 let resultShown = false;
+
 stage.addEventListener("mouseenter", () => {
   if (busy) return;
 
@@ -460,12 +690,16 @@ stage.addEventListener("mouseenter", () => {
     console.log("Sound Error:", error);
   });
 });
+
 stage.addEventListener("click", () => {
   if (busy) return;
+
   busy = true;
+
   ring.style.display = "none";
 
   const hint = document.getElementById("hint");
+
   if (hint) {
     hint.style.visibility = "hidden";
   }
@@ -510,36 +744,56 @@ stage.addEventListener("click", () => {
 
   window.setTimeout(() => {
     if (resultShown) return;
+
     resultShown = true;
+
     showResult();
   }, 2100);
 });
 
+// ==============================
+// 18. Show Result Popup
+// ==============================
+
 function showResult(): void {
   const dashboard = getElement<HTMLElement>("dashboard");
+
   const popup = getElement<HTMLElement>("resultPopup");
 
   dashboard.classList.remove("locked");
+
   dashboard.classList.add("unlocked");
 
-  if (examResult.score > examResult.totalMarks / 2) {
+  if (scorePercentage >= 50) {
     setText("popupEmoji", "🏆");
+
     setText("popupMessage", "Congratulations!");
+
     setText("popupDescription", "Amazing work! You passed the exam.");
   } else {
     setText("popupEmoji", "💙");
+
     setText("popupMessage", "Don't Give Up!");
+
     setText("popupDescription", "Keep learning and try again. You can do it!");
   }
 
   popup.classList.add("show");
 }
 
+// ==============================
+// 19. Close Popup
+// ==============================
+
 const closePopup = document.getElementById("closePopup");
 
 closePopup?.addEventListener("click", () => {
   getElement<HTMLElement>("resultPopup").classList.remove("show");
 });
+
+// ==============================
+// 20. View Result
+// ==============================
 
 const viewResult = document.getElementById("viewResult");
 
@@ -551,6 +805,10 @@ viewResult?.addEventListener("click", () => {
     block: "start",
   });
 });
+
+// ==============================
+// 21. Dark Mode
+// ==============================
 
 const lamp = document.getElementById("lamp");
 

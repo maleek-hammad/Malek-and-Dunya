@@ -1,4 +1,3 @@
-
 import { questions, QuestionStatus } from "../db/questions.db.js";
 import { createExamGuard } from "./security.js";
 
@@ -23,10 +22,12 @@ let progressFill = document.getElementById("progressFill") as HTMLElement;
 let progressPercent = document.getElementById("progressPercent") as HTMLElement;
 
 let answeredCount = document.getElementById("answeredCount") as HTMLElement;
-let answeredProgress = document.getElementById("answeredProgress") as HTMLElement;
+let answeredProgress = document.getElementById(
+  "answeredProgress",
+) as HTMLElement;
 
 let navigatorButtons = document.querySelectorAll(
-  ".question-num"
+  ".question-num",
 ) as NodeListOf<HTMLButtonElement>;
 
 let markBtn = document.getElementById("markBtn") as HTMLButtonElement;
@@ -34,10 +35,26 @@ let questionNums = document.querySelectorAll(".question-num");
 
 const currentUser = JSON.parse(sessionStorage.getItem("currentUser") || "{}");
 
+const examFinished = sessionStorage.getItem(
+  `examFinished_${currentUser.email}`,
+);
+
+const logoutBtn = document.getElementById("logout-btn") as HTMLButtonElement;
+
+logoutBtn.addEventListener("click", () => {
+  sessionStorage.clear();
+  window.location.replace("./auth.html");
+});
+if (examFinished === "true") {
+  window.location.replace("./result.html");
+}
+
 studentName.innerText = currentUser.fullName || "Student";
 
 let timerId: number | undefined;
 let isPaused = false;
+
+const submitBtn = document.getElementById("submitBtn") as HTMLButtonElement;
 
 const guard = createExamGuard({
   onPause: () => {
@@ -47,13 +64,13 @@ const guard = createExamGuard({
   onResume: () => {
     isPaused = false;
     cameraVideo.play();
-  }
+  },
 });
 
 async function permisionCamera(): Promise<MediaStream> {
   const stream = await navigator.mediaDevices.getUserMedia({
     video: true,
-    audio: false
+    audio: false,
   });
 
   return stream;
@@ -75,7 +92,7 @@ function formatTime(totalSeconds: number) {
 }
 
 function logicTimer() {
-  let totalTime = 20 * 60;
+  let totalTime = 10 * 60;
   let timeToFormat = totalTime;
 
   timerText.innerText = formatTime(timeToFormat);
@@ -93,10 +110,16 @@ function logicTimer() {
     timerText.innerText = formatTime(timeToFormat);
 
     if (timeToFormat <= 0) {
-      clearInterval(timerId);
+      finishExam("time");
     }
   }, 1000);
 }
+
+document.addEventListener("fullscreenchange", () => {
+  if (!document.fullscreenElement && !isExamFinished && !examPage.hidden) {
+    finishExam("fullscreen");
+  }
+});
 
 joinButton.addEventListener("click", async (e) => {
   e.preventDefault();
@@ -133,7 +156,7 @@ interface UserAnswer {
 }
 
 let selectedAnswers: UserAnswer = JSON.parse(
-  sessionStorage.getItem("answers") || "{}"
+  sessionStorage.getItem("answers") || "{}",
 );
 
 questionCopy.forEach((question) => {
@@ -147,7 +170,7 @@ function updateButtons() {
 
   nextQuestion.classList.toggle(
     "btn-disabled",
-    indexQues === questionCopy.length - 1
+    indexQues === questionCopy.length - 1,
   );
 }
 
@@ -252,7 +275,7 @@ function countPoints(obj: UserAnswer) {
 
   Object.entries(obj).forEach(([questionNumber, answerIndex]) => {
     let question = questionCopy.find(
-      (q) => q.number === Number(questionNumber)
+      (q) => q.number === Number(questionNumber),
     );
 
     if (question?.correctAnswer === answerIndex) {
@@ -263,6 +286,36 @@ function countPoints(obj: UserAnswer) {
   return points;
 }
 
+let isExamFinished = false;
+
+function finishExam(reason: string) {
+  if (isExamFinished) return;
+
+  isExamFinished = true;
+
+  if (timerId !== undefined) {
+    clearInterval(timerId);
+  }
+
+  const finalScore = countPoints(selectedAnswers);
+
+  sessionStorage.setItem("examScore", String(finalScore));
+  sessionStorage.setItem("totalQuestions", String(questionCopy.length));
+
+  sessionStorage.setItem("finishReason", reason);
+
+  sessionStorage.setItem(`examFinished_${currentUser.email}`, "true");
+
+  const stream = cameraVideo.srcObject as MediaStream | null;
+
+  if (stream) {
+    stream.getTracks().forEach((track) => track.stop());
+    cameraVideo.srcObject = null;
+  }
+
+  window.location.replace("./result.html");
+}
+
 function navigatorNum() {
   navigatorButtons.forEach((button, index) => {
     button.classList.remove(
@@ -270,7 +323,7 @@ function navigatorNum() {
       "active",
       "answered",
       "marked",
-      "needs-review"
+      "needs-review",
     );
 
     button.classList.add(questionCopy[index]!.status);
@@ -282,7 +335,7 @@ function navigatorNum() {
 
   markBtn.classList.toggle(
     "active",
-    questionCopy[indexQues]!.status === QuestionStatus.Marked
+    questionCopy[indexQues]!.status === QuestionStatus.Marked,
   );
 
   let count = Object.keys(selectedAnswers).length;
@@ -347,7 +400,7 @@ function calculate(): void {
 
 calcKeys.addEventListener("click", (event: MouseEvent) => {
   const button = (event.target as HTMLElement).closest<HTMLButtonElement>(
-    "button[data-calc]"
+    "button[data-calc]",
   );
 
   if (!button) return;
@@ -406,3 +459,9 @@ calcBtn.addEventListener("click", () => {
 
   calcBtn.setAttribute("aria-expanded", String(!collapsed));
 });
+
+submitBtn.addEventListener("click", () => {
+  finishExam("submit");
+});
+
+

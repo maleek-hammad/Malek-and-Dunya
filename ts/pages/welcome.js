@@ -21,9 +21,19 @@ let navigatorButtons = document.querySelectorAll(".question-num");
 let markBtn = document.getElementById("markBtn");
 let questionNums = document.querySelectorAll(".question-num");
 const currentUser = JSON.parse(sessionStorage.getItem("currentUser") || "{}");
+const examFinished = sessionStorage.getItem(`examFinished_${currentUser.email}`);
+const logoutBtn = document.getElementById("logout-btn");
+logoutBtn.addEventListener("click", () => {
+    sessionStorage.clear();
+    window.location.replace("./auth.html");
+});
+if (examFinished === "true") {
+    window.location.replace("./result.html");
+}
 studentName.innerText = currentUser.fullName || "Student";
 let timerId;
 let isPaused = false;
+const submitBtn = document.getElementById("submitBtn");
 const guard = createExamGuard({
     onPause: () => {
         isPaused = true;
@@ -32,12 +42,12 @@ const guard = createExamGuard({
     onResume: () => {
         isPaused = false;
         cameraVideo.play();
-    }
+    },
 });
 async function permisionCamera() {
     const stream = await navigator.mediaDevices.getUserMedia({
         video: true,
-        audio: false
+        audio: false,
     });
     return stream;
 }
@@ -53,7 +63,7 @@ function formatTime(totalSeconds) {
     return `${formattedMin}:${formattedSec}`;
 }
 function logicTimer() {
-    let totalTime = 20 * 60;
+    let totalTime = 10 * 60;
     let timeToFormat = totalTime;
     timerText.innerText = formatTime(timeToFormat);
     timerId = window.setInterval(() => {
@@ -65,10 +75,15 @@ function logicTimer() {
         reaper.style.left = `${progress}%`;
         timerText.innerText = formatTime(timeToFormat);
         if (timeToFormat <= 0) {
-            clearInterval(timerId);
+            finishExam("time");
         }
     }, 1000);
 }
+document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement && !isExamFinished && !examPage.hidden) {
+        finishExam("fullscreen");
+    }
+});
 joinButton.addEventListener("click", async (e) => {
     e.preventDefault();
     try {
@@ -182,6 +197,26 @@ function countPoints(obj) {
         }
     });
     return points;
+}
+let isExamFinished = false;
+function finishExam(reason) {
+    if (isExamFinished)
+        return;
+    isExamFinished = true;
+    if (timerId !== undefined) {
+        clearInterval(timerId);
+    }
+    const finalScore = countPoints(selectedAnswers);
+    sessionStorage.setItem("examScore", String(finalScore));
+    sessionStorage.setItem("totalQuestions", String(questionCopy.length));
+    sessionStorage.setItem("finishReason", reason);
+    sessionStorage.setItem(`examFinished_${currentUser.email}`, "true");
+    const stream = cameraVideo.srcObject;
+    if (stream) {
+        stream.getTracks().forEach((track) => track.stop());
+        cameraVideo.srcObject = null;
+    }
+    window.location.replace("./result.html");
 }
 function navigatorNum() {
     navigatorButtons.forEach((button, index) => {
@@ -300,4 +335,7 @@ calcKeys.addEventListener("click", (event) => {
 calcBtn.addEventListener("click", () => {
     const collapsed = calculator.classList.toggle("collapsed");
     calcBtn.setAttribute("aria-expanded", String(!collapsed));
+});
+submitBtn.addEventListener("click", () => {
+    finishExam("submit");
 });

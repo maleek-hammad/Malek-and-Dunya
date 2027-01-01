@@ -20,7 +20,7 @@ submitBtn.addEventListener('click', (e) => {
     let foundUser = checkUserExist(user);
     if (foundUser) {
         sessionStorage.setItem("currentUser", JSON.stringify(foundUser));
-        window.location.href = "./welcome.html";
+        window.location.replace("./welcome.html");
     }
     else {
         alert('login failed');
